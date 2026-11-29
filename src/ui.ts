@@ -406,7 +406,7 @@ function provenanceMarkup(): string {
         <a href="https://www.anthropic.com/research/ecdsa-curve-origins" target="_blank" rel="noreferrer">Anthropic's
         16 October 2026 disclosure</a> supplies the recovered P-256 recipe. This is a reproducible
         <em>provenance</em> result, not a cryptographic break. Why some viable candidates were skipped
-        and how P-256's base point was selected remain unexplained. No attack on P-256 is known.
+        and how P-256's base point was selected remain unexplained. Recovering the seed does not reveal a private key.
         The brainpool rows instead derive their seeds from π and e under RFC 5639.
         The weak historical RNG here generates public parameters, not private keys; do not use it for secrets.
       </p>
@@ -604,7 +604,8 @@ function realPlaneMarkup(state: AppState): string {
 // end of the published range is 10^78. The comparison was wrong by roughly a thousandfold,
 // in the direction that flatters the number — and the test covering this note checked only
 // that it was consistent with ITSELF, so an external fact was never in scope.
-const ECDLP_SCALE_NOTE = `<p class="muted">On P-256 the same brute force needs about 2<sup>256</sup> ≈ 10<sup>77</sup> additions — within a few orders of magnitude of the number of atoms in the observable universe (usually put near 10<sup>80</sup>). But no attacker would walk sequentially: the best known generic attack is Pollard's rho, which solves ECDLP in about √n ≈ 2<sup>128</sup> group operations. P-256 therefore provides roughly 128-bit security, not 256.</p>`;
+const ECDLP_SCALE_NOTE = `<p class="muted">On P-256 the same brute force needs about 2<sup>256</sup> ≈ 10<sup>77</sup> additions — within a few orders of magnitude of the number of atoms in the observable universe (usually put near 10<sup>80</sup>). Pollard's rho uses about √n ≈ 2<sup>128</sup> group operations. That is roughly 128 bits against generic attacks, which do not use the arithmetic inside the coordinates.</p>
+<p class="muted"><strong>Research note.</strong> <a href="https://opencryptology.org/2026/3020">Liu, Zhang and Ren, ePrint 2026/3020</a> (23 November 2026, preprint) report a conditional classical algorithm with subexponential asymptotic running time for prime-order elliptic curves over prime fields. The result depends on an earlier Boolean tensor contraction construction. The paper does not demonstrate practical key recovery on P-256. The lab shows the toy search and the generic comparison.</p>`;
 
 /**
  * Report the search's OWN answer, then re-derive k·G and compare it to the

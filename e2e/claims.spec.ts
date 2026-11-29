@@ -659,16 +659,14 @@ test('Panel 3: the security-scale note is consistent with itself AND with arithm
   // Superscripts survive innerText as plain digits: "2256" and "2128".
   const brute = Number(text.match(/about 2(\d+) ≈/)?.[1]);
   const rho = Number(text.match(/about √n ≈ 2(\d+) group operations/)?.[1]);
-  const rated = Number(text.match(/roughly (\d+)-bit security, not (\d+)/)?.[1]);
-  const notRated = Number(text.match(/roughly \d+-bit security, not (\d+)/)?.[1]);
+  const genericBits = Number(text.match(/roughly (\d+) bits against generic attacks/)?.[1]);
 
   expect(Number.isFinite(brute), `scale note read: ${text}`).toBe(true);
   // Pollard's rho is a square-root attack, so its exponent must be half.
   expect(rho).toBe(brute / 2);
-  // ...and the quoted security level is that exponent, not the field size.
-  expect(rated).toBe(rho);
-  expect(notRated).toBe(brute);
-  expect(rated).not.toBe(notRated);
+  // The quoted security level is specific to the generic attack model.
+  expect(genericBits).toBe(rho);
+  expect(genericBits).not.toBe(brute);
 
   /**
    * Self-consistency is not correctness. This note also stated a fact about the world — it
@@ -782,7 +780,7 @@ test('Panel 4: the seed provenance note derives brainpool’s seeds and contrast
   await expect(
     note.locator('a[href="https://www.anthropic.com/research/ecdsa-curve-origins"]'),
   ).toBeVisible();
-  expect(text).toContain('No attack on P-256 is known');
+  expect(text).toContain('Recovering the seed does not reveal a private key');
   expect(text.toLowerCase(), 'the note must not assert a backdoor').not.toContain('backdoor');
 
   // The sibling exhibit is linked, and to the live lab rather than its repository.
