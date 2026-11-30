@@ -215,6 +215,9 @@ test('Panel 2: the runtime verification suite passes and its glyph matches its a
   // All four README-promised checks are present by name.
   const all = (await items.allInnerTexts()).join('\n');
   expect(all).toContain('P-256 generator and order check');
+  await expect(items.filter({ hasText: 'P-256 generator and order check' })).toContainText(
+    'NIST SP 800-186 §3.2.1.3',
+  );
   expect(all).toContain('secp256k1 generator and order check');
   expect(all).toContain('Curve25519 RFC 7748 vector check');
   expect(all).toContain('brainpoolP256r1 RFC 7027 vector check');

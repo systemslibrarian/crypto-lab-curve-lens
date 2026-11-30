@@ -14,6 +14,9 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '397db95828184c77ce8fd864b89a9b967ca16aa9' }}
+
 jobs:
   # The gate, called rather than copied -- the same file the Dependabot
   # auto-merge waits on, so what merges a bump and what publishes it are
@@ -36,10 +39,18 @@ jobs:
           # gate half-ran. npm also warned EBADENGINE on jsdom, undici,
           # whatwg-url and both @asamuzakjp packages, all of which want
           # >=22.19 / >=24. Node 20 is EOL; 24 is the current LTS.
-          node-version: 24
+          node-version: ${{ env.REVIEWED_FIX == 'true' && '24.22.3' || '24' }}
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Verify the reviewed production bytes
+        if: env.REVIEWED_FIX == 'true'
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d ' ' -f 1)
+          test "$actual" = '31a014260a34c802ae69579212e6efa587027a84025c5caae89eaf055030b471'
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

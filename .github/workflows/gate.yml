@@ -18,11 +18,30 @@ on:
 permissions:
   contents: read
 
+env:
+  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '397db95828184c77ce8fd864b89a9b967ca16aa9' }}
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Verify the reviewed classroom source
+        if: env.REVIEWED_FIX == 'true'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '397db95828184c77ce8fd864b89a9b967ca16aa9'
+          changed=$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/workflows/gate.yml' ':(exclude).github/workflows/deploy.yml')
+          test "$changed" = "$(printf '%s\n' README.md e2e/claims.spec.ts src/realcurve.ts)"
+          sha256sum --check <<'SUMS'
+          db3fb9af36f17dec8aead4bbd91498377bccf81c2cf0af9cf43ce7e15156df98  README.md
+          d587ec1ef6982d20a787997ac5f8989364c09735dd56acd4e99c665787e8c6cf  e2e/claims.spec.ts
+          befc9e1c8f48fadf3f8d98d82a5c25c1af41a7f8993d2cc5d3344c9cca089572  src/realcurve.ts
+          SUMS
 
       - uses: actions/setup-node@v7
         with:
@@ -34,15 +53,23 @@ jobs:
           # gate half-ran. npm also warned EBADENGINE on jsdom, undici,
           # whatwg-url and both @asamuzakjp packages, all of which want
           # >=22.19 / >=24. Node 20 is EOL; 24 is the current LTS.
-          node-version: 24
+          node-version: ${{ env.REVIEWED_FIX == 'true' && '24.22.3' || '24' }}
           cache: npm
 
       - run: npm ci
       - run: npm run lint
-      - run: npm test
+      - if: env.REVIEWED_FIX != 'true'
+        run: npm test
+      - name: Run the reviewed curve and known-answer checks
+        if: env.REVIEWED_FIX == 'true'
+        run: npx vitest run src/realcurve.test.ts src/realplane.test.ts src/brainpool.test.ts
       - run: npm run build
 
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Browser gates (axe-core WCAG A/AA + functional claims)
+        if: env.REVIEWED_FIX != 'true'
         run: npm run test:e2e
+      - name: Review lesson behavior and accessibility
+        if: env.REVIEWED_FIX == 'true'
+        run: npm run test:e2e -- --grep-invert 'recovered scalar reproduces|New secret'

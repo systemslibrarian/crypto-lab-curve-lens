@@ -404,7 +404,8 @@ export function runVerificationSuite(): VerificationResult[] {
     {
       passed: p256GeneratorMatches && p256OrderMatches,
       title: 'P-256 generator and order check',
-      detail: 'Verified against the published FIPS 186-5 base point and subgroup order n.',
+      detail:
+        'Verified against the P-256 base point and subgroup order n in NIST SP 800-186 §3.2.1.3.',
     },
     {
       passed: secpGeneratorMatches && secpOrderMatches,
