@@ -1,0 +1,196 @@
+{
+  "recordedAt": "2026-12-07T21:16:41.250Z",
+  "baselinePassed": 11,
+  "baselineBuildPassed": true,
+  "validationCommand": "npm run build",
+  "sources": {
+    "src/dlog-challenge.ts": "13f9b2fcbf4e9931d04c84996d78c0dd470e4606cfd17cf330959690d1f145a9"
+  },
+  "testsSha256": {
+    "src/dlog-challenge.test.ts": "3fa5a7782cf43a1258386c3551812e82b509c5797befadb46596e6f63a1e7e3c"
+  },
+  "runnerSha256": "8eb85c649e6a561d59aa7283503e0569c9781a4f049c6f3ae89c18817daa067a",
+  "sharedRunner": {
+    "resolved": "git+https://github.com/systemslibrarian/crypto-lab-hidden-bit.git#3e8d83cefb86f63d8526b5fd3c25f6b37a2acde6",
+    "integrity": "sha512-w1iHeoynHD4Bjuyv01Vcgbtt3vgHykq8zE3jpe9Nfpyo1TNEHzctvEN3wl8muwrKHmoIIAz7GwNfJJpsvMW9gA=="
+  },
+  "mutations": [
+    {
+      "name": "scorer checks (k + 1)·G",
+      "owner": "discrete-log challenger publishes Q = k·G as a label and accepts exactly k",
+      "failureMessages": [
+        "AssertionError: expected false to be true // Object.is equality\n    at /tmp/curve-lens-challenge-mutations-9b76BW/src/dlog-challenge.test.ts:72:41\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/src/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "worked programs brute force finds every k in the 599-point group, including the largest",
+        "worked programs brute force covers exactly k ≤ 601 in the 64,621-point group",
+        "worked programs baby-step giant-step finds every k in the 64,621-point group",
+        "worked programs with 64 additions it covers exactly k ≤ 736"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/dlog-challenge.ts": "48d6804466df66cb409030f55a81dacf431b31502803172a4ec325315ae210c9"
+      },
+      "killed": true
+    },
+    {
+      "name": "Q is not k·G",
+      "owner": "discrete-log challenger publishes Q = k·G as a label and accepts exactly k",
+      "failureMessages": [
+        "AssertionError: expected false to be true // Object.is equality\n    at /tmp/curve-lens-challenge-mutations-9b76BW/src/dlog-challenge.test.ts:72:41\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/src/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "discrete-log challenger adds through labels: equal points get equal labels, and G + G + … reaches Q at k",
+        "worked programs brute force finds every k in the 599-point group, including the largest",
+        "worked programs brute force covers exactly k ≤ 601 in the 64,621-point group",
+        "worked programs baby-step giant-step finds every k in the 64,621-point group",
+        "worked programs with 64 additions it covers exactly k ≤ 736"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/dlog-challenge.ts": "d4d341777e0be0497154e55b95bcefe6bacca82a597a550b005a6be9cd00a936"
+      },
+      "killed": true
+    },
+    {
+      "name": "biased scalar",
+      "owner": "discrete-log challenger samples k uniformly in [1, n − 1] by rejection",
+      "failureMessages": [
+        "AssertionError: expected 334 to be 6 // Object.is equality\n    at /tmp/curve-lens-challenge-mutations-9b76BW/src/dlog-challenge.test.ts:60:41\n    at file:///home/claude/src/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/src/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/src/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/claude/src/crypto-lab-curve-lens/node_modules/vitest/dist/chunk"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/dlog-challenge.ts": "8a5281f1b03695ea0e6225967e5408b0e2139740698bd54b7787a466ab669f5c"
+      },
+      "killed": true
+    },
+    {
+      "name": "labels not reused for equal points",
+      "owner": "discrete-log challenger adds through labels: equal points get equal labels, and G + G + … reaches Q at k",
+      "failureMessages": [
+        "AssertionError: expected 'e79cca8efa471d17' to be '70710a2ebd22e0b2' // Object.is equality\n    at /tmp/curve-lens-challenge-mutations-9b76BW/src/dlog-challenge.test.ts:82:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/src/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "worked programs brute force finds every k in the 599-point group, including the largest",
+        "worked programs brute force covers exactly k ≤ 601 in the 64,621-point group",
+        "worked programs baby-step giant-step finds every k in the 64,621-point group",
+        "worked programs with 64 additions it covers exactly k ≤ 736"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/dlog-challenge.ts": "617faea897f269e4ccc49553d1e41bc99575606a998967774bf19422d39b4247"
+      },
+      "killed": true
+    },
+    {
+      "name": "one addition past the budget",
+      "owner": "discrete-log challenger enforces the addition budget, and the failure is fatal",
+      "failureMessages": [
+        "Error: promise resolved \"'f46d648cb7b6d5c0'\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/src/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/src/crypto-lab-curve-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/src/crypto-lab-curve-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/curve-lens-challenge-mutations-9b76BW/src/dlog-challenge.test.ts:92:51\n    at process.processTicksAndRejections "
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/dlog-challenge.ts": "9ad8078208d2158d36b93ded1517a2a8ce5a884cc2431a5e42e76e9e6b956754"
+      },
+      "killed": true
+    },
+    {
+      "name": "control budget raised",
+      "owner": "worked programs with 64 additions it covers exactly k ≤ 736",
+      "failureMessages": [
+        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/curve-lens-challenge-mutations-9b76BW/src/dlog-challenge.test.ts:148:65\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/src/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "discrete-log challenger enforces the addition budget, and the failure is fatal"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/dlog-challenge.ts": "9123f30addc18a99095d99e547bd063ec32f280a28dd70d6af34bcc428615c29"
+      },
+      "killed": true
+    },
+    {
+      "name": "published budget differs",
+      "owner": "discrete-log challenger publishes Q = k·G as a label and accepts exactly k",
+      "failureMessages": [
+        "AssertionError: expected [ 599, 1000 ] to deeply equal [ 599, 600 ]\n    at /tmp/curve-lens-challenge-mutations-9b76BW/src/dlog-challenge.test.ts:69:29\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/src/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/dlog-challenge.ts": "a7897807bc879f9567c3cb2175f2024498e3a6fe17aa49270433880743cc79fc"
+      },
+      "killed": true
+    },
+    {
+      "name": "forgotten sticky failure",
+      "owner": "discrete-log challenger enforces the addition budget, and the failure is fatal",
+      "failureMessages": [
+        "Error: promise resolved \"{ order: 64621, budget: 64, …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/src/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/src/crypto-lab-curve-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/src/crypto-lab-curve-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/curve-lens-challenge-mutations-9b76BW/src/dlog-challenge.test.ts:95:42\n    at process.processTic"
+      ],
+      "otherFailures": [
+        "discrete-log challenger rejects a result while a query is outstanding, and closes after finish"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/dlog-challenge.ts": "27b7c9bcd3e4e9a337873b296a3beb7d50d9f7fa25ccc1f4b5004cd7e69fbc65"
+      },
+      "killed": true
+    },
+    {
+      "name": "answer n accepted",
+      "owner": "discrete-log challenger refuses unknown labels and malformed calls with exact messages",
+      "failureMessages": [
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/src/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/src/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/src/crypto-lab-curve-lens/node_modules/chai/index.js:1737:25)\n    at /tmp/curve-lens-challenge-mutations-9b76BW/src/dlog-challenge.test.ts:116:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/dlog-challenge.ts": "77f01dcfb178eebb08260e40c1c059031ad1691f6f411aad1ee261b228db7652"
+      },
+      "killed": true
+    },
+    {
+      "name": "scored with a query outstanding",
+      "owner": "discrete-log challenger rejects a result while a query is outstanding, and closes after finish",
+      "failureMessages": [
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/src/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/src/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/src/crypto-lab-curve-lens/node_modules/chai/index.js:1737:25)\n    at /tmp/curve-lens-challenge-mutations-9b76BW/src/dlog-challenge.test.ts:124:34\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/dlog-challenge.ts": "83fb71aefa72eadf39f046a887eb1ef7c34d6c91dd683a7637689b0f9b0fca5c"
+      },
+      "killed": true
+    },
+    {
+      "name": "game stays open after finish",
+      "owner": "discrete-log challenger rejects a result while a query is outstanding, and closes after finish",
+      "failureMessages": [
+        "Error: promise resolved \"{ order: 599, budget: 600, …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/src/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/src/crypto-lab-curve-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/src/crypto-lab-curve-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/curve-lens-challenge-mutations-9b76BW/src/dlog-challenge.test.ts:128:40\n    at process.processTic"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/dlog-challenge.ts": "143bada2e609b0a7386e072a1d65258795c4a29de64023129afc738e30af5cd8"
+      },
+      "killed": true
+    }
+  ],
+  "restoredPassed": 11,
+  "restored": true,
+  "allKilled": true
+}

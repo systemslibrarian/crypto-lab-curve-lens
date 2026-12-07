@@ -56,7 +56,7 @@ function coordsOf(el: Element): { x: number; y: number } {
 }
 
 describe('app rendering', () => {
-  it('renders all five panels without throwing', () => {
+  it('renders all five panels and the attack challenge without throwing', () => {
     const root = mount();
     const headings = Array.from(root.querySelectorAll('.panel h2')).map((h) => h.textContent);
     expect(headings).toEqual([
@@ -65,6 +65,7 @@ describe('app rendering', () => {
       'Break the Discrete Log',
       'Curve Comparison',
       'ECDH Live Demo',
+      'Attack Challenge: find k from Q = k·G',
     ]);
   });
 

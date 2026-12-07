@@ -63,8 +63,21 @@ jobs:
           cache: npm
 
       - run: npm ci
+      - name: Reviewed shared runner pin policy
+        run: |
+          node --test tests/runner-pin.node.mjs
+          node scripts/check-runner-pin.mjs
       - run: npm run lint
       - run: npm test
+      - name: Student challenge scorer and game mutations
+        run: npm run test:student-mutations
+      - name: Upload student challenge mutation evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: student-challenge-mutations
+          path: test-results/student-challenge-mutations.json
+          if-no-files-found: ignore
       - run: npm run build
 
       - name: Install Playwright browser

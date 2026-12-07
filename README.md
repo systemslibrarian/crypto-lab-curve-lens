@@ -8,6 +8,16 @@ The lab is built to be read top to bottom by a first-time visitor: it opens with
 
 brainpoolP256r1 (RFC 5639, RFC 7027) is here for a reason beyond being a fourth curve. Its domain parameters are not imported from a library — they are built in this repo from the RFC 5639 §3.4 integers and then validated, before the curve is offered anywhere in the UI, by recomputing the RFC 7027 Appendix A.1 ECDH exchange in both directions and requiring both coordinates of the shared point to match. A curve that fails that check is withheld from the selector rather than shown with a caveat. It also anchors the **seed provenance** note in Panel 4: brainpool's seeds are themselves derived from π and e (RFC 5639 Appendix A.1 and A.2), and the page recomputes both from those constants in your browser and compares them with the published values, next to P-256's seed, now reconstructed in the browser from the timestamp-initialized `lrand48` recipe disclosed by [Anthropic on 16 October 2026](https://www.anthropic.com/research/ecdsa-curve-origins). The recovered recipe reproduces the published value; it does not explain skipped viable candidates or the selection of P-256's base point. This is a provenance result, not a cryptographic break.
 
+## Attack Challenge
+
+Students write their own discrete-log search in JavaScript, in the shared Crypto Lab student runner (`crypto-lab-hidden-bit`, pinned at a reviewed commit). Points are opaque labels and every addition costs budget (the generic group model).
+
+- **599-point group, 600 additions:** walking the multiples of G finds every k.
+- **64,621-point group, 600 additions:** the walk finds about 0.9%, and baby-step giant-step finds every k.
+- **Control, 64 additions:** baby-step giant-step finds exactly k ≤ 736, about 1.1%, inside the q²/n bound.
+
+The game, the predictions and the checker's 11 tested mutations are in [docs/attack-challenge.md](docs/attack-challenge.md).
+
 ## When to Use It
 
 - **Ephemeral key agreement in TLS 1.3.** X25519 and P-256 are supported classical groups in [RFC 9846](https://www.rfc-editor.org/rfc/rfc9846); the handshake can provide forward secrecy when fresh ephemeral private keys are erased. Hybrid ML-KEM groups are specified separately in [RFC 10024](https://www.rfc-editor.org/rfc/rfc10024).

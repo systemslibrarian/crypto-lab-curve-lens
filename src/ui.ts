@@ -29,6 +29,7 @@ import {
 } from './realcurve';
 import { renderCurvePlot, renderRealPlane } from './visualizer';
 import { curveSeedProvenance, primeSeedProvenance, nistSeedProvenance } from './sleeve';
+import { placeDlogChallenge } from './student-challenge';
 
 type ScalarMode = 'small' | 'real';
 type FieldView = 'reals' | 'field';
@@ -1220,6 +1221,7 @@ function render(root: HTMLElement, state: AppState): void {
   // label/glyph is rendered for the theme the page is actually in.
   syncThemeFromDocument(state);
   root.innerHTML = buildAppMarkup(state);
+  placeDlogChallenge(root);
 
   const explorerPlot = root.querySelector<SVGSVGElement>('#curve-explorer-plot');
   if (explorerPlot) {
