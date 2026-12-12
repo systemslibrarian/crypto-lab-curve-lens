@@ -156,7 +156,7 @@ export function placeDlogChallenge(root: HTMLElement): void {
         'Run it with 64 additions and compare the result with the q²/n bound.',
       ],
       handIn:
-        'Submit your programs, predictions, exported JSON, batch history and Wilson intervals, and a paragraph on why a 256-bit curve gives about 128 bits of security.',
+        'Submit your programs, predictions, exported JSON, batch history and Wilson intervals, and a paragraph on why a 256-bit prime-order group has an approximately 128-bit generic attack scale. Explain why that model is not a security guarantee for every curve.',
       link: {
         href: 'https://github.com/systemslibrarian/crypto-lab-curve-lens/blob/main/docs/attack-challenge.md',
         label: 'Instructor and student worksheet',

@@ -30,9 +30,12 @@ import {
 import { renderCurvePlot, renderRealPlane } from './visualizer';
 import { curveSeedProvenance, primeSeedProvenance, nistSeedProvenance } from './sleeve';
 import { placeDlogChallenge } from './student-challenge';
+import { curveStatusNoticeMarkup } from './curve-status-notice';
 
 type ScalarMode = 'small' | 'real';
 type FieldView = 'reals' | 'field';
+
+let curveStatusDismissed = false;
 type Theme = 'light' | 'dark';
 
 interface AppState {
@@ -294,7 +297,7 @@ function glossaryMarkup(): string {
     ],
     [
       'Subgroup order (n)',
-      'How many distinct points you get by adding G to itself over and over before you cycle back to the start. Private scalars are chosen in [1, n−1]; a large n is what makes the discrete log hard.',
+      'How many distinct points you get by adding G to itself over and over before you cycle back to the start. Private scalars are chosen in [1, n−1]. A large n raises the cost of generic attacks; security also depends on the chosen curve and other assumptions.',
     ],
     [
       'Cofactor (h)',
@@ -431,7 +434,7 @@ function comparisonCards(): string {
               <p class="eyebrow">${curve.standards}</p>
               <h3>${curve.label}</h3>
             </div>
-            <span class="status-pill">${curve.recommendedStatus}</span>
+            <a class="status-pill" href="#curve-policy-status">December 2026 status</a>
           </div>
           <svg class="mini-plot" id="mini-${curve.id}" role="img"
                aria-label="Small-field analog plot of ${curve.label}, illustrating its equation family."></svg>
@@ -458,7 +461,7 @@ function comparisonCards(): string {
             </div>
             <div>
               <dt>SafeCurves</dt>
-              <dd>${curve.safeCurves}</dd>
+              <dd>${curve.safeCurves} This design-criteria checklist is not a current security guarantee or policy verdict.</dd>
             </div>
             <div>
               <dt>Primary uses</dt>
@@ -466,13 +469,36 @@ function comparisonCards(): string {
             </div>
             <div>
               <dt>Post-quantum status</dt>
-              <dd>${curve.shorStatus}</dd>
+              <dd>Not post-quantum: Shor's algorithm applies on a sufficiently large fault-tolerant quantum computer.</dd>
             </div>
           </dl>
         </article>
       `,
     )
     .join('');
+}
+
+function curvePolicyStatusMarkup(): string {
+  return `
+    <section id="curve-policy-status" aria-labelledby="curve-policy-heading">
+      <h3 id="curve-policy-heading">Separate curve status facts · 12 December 2026</h3>
+      <p>Each column records an <strong>OFFICIAL ACTION</strong> within its own scope. An inventory flag or browser policy is not a published break. The EF explicitly warns about BN254 but does not publish an attack. <strong>NOT NAMED</strong> is not a security guarantee.</p>
+      <div class="curve-status-scroll" role="region" aria-label="Curve policy comparison" tabindex="0">
+        <table class="curve-status-table">
+          <caption>Policy and advisory status for the production curves displayed in this lab</caption>
+          <thead><tr><th scope="col">Curve</th><th scope="col">NSA inventory</th><th scope="col">Chrome CA keys</th><th scope="col">EF warning</th></tr></thead>
+          <tbody>${availableCurves()
+            .map(
+              (curve) =>
+                `<tr data-status-curve="${curve.id}"><th scope="row">${curve.label}</th><td>Flagged — not P-384 or P-521</td><td>${curve.id === 'p256' ? 'P-256 CA distrust from 2027-03-15 in chains to a Chrome Root Store root' : 'n/a — not the P-256 CA-key rule'}</td><td>NOT NAMED — EF names BN254</td></tr>`,
+            )
+            .join('')}</tbody>
+        </table>
+      </div>
+      <p class="panel-note">NSA's P-384/P-521 exceptions concern its ECDH/ECDSA inventory wording; none of the displayed production curves is exempt. Chrome's rule checks all CA keys, including intermediates, but does not block a P-256 leaf key or a locally trusted private PKI. The real-number drawings and tiny finite-field teaching curves are not deployed systems and have no production policy status. P-384 remains a follow-up for this lab.</p>
+      <p class="panel-note">Sources: <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">NSA advisory §1</a> · <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">Chrome Root Program</a> · <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">EF warning</a>. The shared <a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status notice</a> records source-access details and the separate REPORTED and NOT NAMED categories.</p>
+    </section>
+  `;
 }
 
 function verificationMarkup(): string {
@@ -955,7 +981,7 @@ function buildAppMarkup(state: AppState): string {
         </div>
         <aside class="cl-hero-why" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
-          <p class="cl-hero-why-text">ECC secures TLS, Signal, SSH, and Bitcoin with far smaller keys than RSA. Its safety rests on the elliptic-curve discrete log problem: scalar multiplication is easy one way but recovering the secret scalar is infeasible.</p>
+          <p class="cl-hero-why-text">Elliptic curves appear in web connections, messaging, and transaction signatures. These protocols rely on assumptions about the chosen curve and parameters. Follow the arithmetic here, and read the dated policy and advisory facts separately.</p>
         </aside>
         <button
           id="theme-toggle"
@@ -965,6 +991,11 @@ function buildAppMarkup(state: AppState): string {
       </header>
 
       <main id="main-content">
+
+      <aside id="curve-status-2026-12" class="curve-status-notice" aria-labelledby="curve-status-heading" ${curveStatusDismissed ? 'hidden' : ''}>
+        <button type="button" class="ghost-button" id="dismiss-curve-status">Dismiss curve status notice</button>
+        ${curveStatusNoticeMarkup}
+      </aside>
 
       <nav class="badge-row" aria-label="Related demos">
         ${badgeLinks()}
@@ -1058,10 +1089,11 @@ function buildAppMarkup(state: AppState): string {
             <p class="eyebrow">Panel 4</p>
             <h2 id="panel4-heading">Curve Comparison</h2>
           </div>
-          <p class="panel-note">All four are broken by Shor's algorithm on a sufficiently large fault-tolerant quantum computer. The mini-plots are small-field analogs that preserve equation family, not production-field coordinates.</p>
+          <p class="panel-note">These classical curves do not provide post-quantum protection. Quantum risk is separate from the policy and advisory facts below. The mini-plots are small-field analogs that preserve equation family, not production-field coordinates.</p>
         </div>
         ${glossaryMarkup()}
         ${provenanceMarkup()}
+        ${curvePolicyStatusMarkup()}
         <div class="comparison-grid">
           ${comparisonCards()}
         </div>
@@ -1081,6 +1113,15 @@ function buildAppMarkup(state: AppState): string {
         <h3 class="subheading">Now on a real curve</h3>
         ${ecdhPanelMarkup(state)}
         <p class="crosslink-note">See also <a href="https://systemslibrarian.github.io/crypto-lab-ratchet-wire/" target="_blank" rel="noreferrer">crypto-lab-ratchet-wire</a> and <a href="https://systemslibrarian.github.io/crypto-lab-x3dh-wire/" target="_blank" rel="noreferrer">crypto-lab-x3dh-wire</a>.</p>
+      </section>
+
+      <section class="curve-further-reading" aria-labelledby="curve-further-reading-heading">
+        <h2 id="curve-further-reading-heading">Further reading</h2>
+        <ul>
+          <li><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status · Dec 2026 — shared text and primary sources</a>. OFFICIAL ACTION, REPORTED, and NOT NAMED remain distinct; source-access details are recorded in the shared text.</li>
+          <li><a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">Chrome Root Program: P-256 CA keys</a> — scope, timing, and the distinction between CA and leaf keys.</li>
+          <li><a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">Ethereum Foundation: BN254 warning</a> — a separate advisory, not a finding about the curves demonstrated here.</li>
+        </ul>
       </section>
 
       </main>
@@ -1222,6 +1263,16 @@ function render(root: HTMLElement, state: AppState): void {
   syncThemeFromDocument(state);
   root.innerHTML = buildAppMarkup(state);
   placeDlogChallenge(root);
+
+  root.querySelector<HTMLButtonElement>('#dismiss-curve-status')?.addEventListener('click', () => {
+    curveStatusDismissed = true;
+    root.querySelector<HTMLElement>('#curve-status-2026-12')!.hidden = true;
+    const nextHeading = root.querySelector<HTMLElement>('#panel1-heading');
+    if (nextHeading) {
+      nextHeading.tabIndex = -1;
+      nextHeading.focus();
+    }
+  });
 
   const explorerPlot = root.querySelector<SVGSVGElement>('#curve-explorer-plot');
   if (explorerPlot) {
