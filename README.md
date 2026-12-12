@@ -94,6 +94,11 @@ npm run dev
 
 ## Further reading
 
+- [SEC 2 v2.0, §2.1 and §2.4](https://www.secg.org/sec2-v2.pdf) — primary curve definitions. **P-256 is secp256r1, not secp256k1**. Both use 256-bit prime fields, but their domain parameters differ; SEC 2 Table 1 gives each an approximate 128-bit classical strength under its assumptions. The `r` and `k` labels are parameter-family names, not a ranking of security.
+- [RFC 7748](https://www.rfc-editor.org/rfc/rfc7748.html) and [RFC 8032](https://www.rfc-editor.org/rfc/rfc8032.html) — X25519 agrees on key material; Ed25519 signs messages. Their 32-byte public keys encode different values despite the related curves.
+- [BIP 340](https://bips.dev/340/) — Bitcoin uses secp256k1 for Schnorr as well as ECDSA signatures; a curve and a signature scheme are separate choices.
+- [CEO Economy: Elliptic curve cryptography explained](https://ceoeconomy.com/article/elliptic-curve-cryptography-explained-ecdsa-bitcoin-quantum) (10 December 2026) — secondary overview. Use the primary references for exact technical details and the scope of official actions.
+- [Ashutoshkumarsingh: Explaining secp256k1 vs P-256](https://ashutoshkumars1ngh.medium.com/explaining-secp256k1-vs-p-256-secp256r1-7de00ce834a9) (25 January 2026) — secondary comparison; its deployment recommendations predate the December policy changes.
 - [Curve status · Dec 2026 — shared text and primary sources](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md). The notice separates OFFICIAL ACTION, REPORTED, and NOT NAMED; its links remain available after dismissal.
 - [Chrome Root Program announcement](https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o) — the P-256 CA-key scope, including intermediates and the leaf-key distinction.
 - [Ethereum Foundation BN254 warning](https://blog.ethereum.org/2026/12/06/bn254-security-warning) — a separate advisory, not a finding about the curves demonstrated here.

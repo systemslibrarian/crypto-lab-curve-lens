@@ -292,8 +292,20 @@ function primitiveChips(): string {
 function glossaryMarkup(): string {
   const terms: Array<[string, string]> = [
     [
+      'Curve vs algorithm',
+      'A curve supplies the group and its public parameters. ECDH uses that group to agree on key material; ECDSA and Schnorr use it to sign messages. The curve name alone does not tell you which operation or byte format a protocol uses.',
+    ],
+    [
+      'P-256 / secp256r1 vs secp256k1',
+      'P-256 and secp256r1 name the same curve. Bitcoin uses the different curve secp256k1. Both have 256-bit prime fields, but their primes, coefficients, base points and subgroup orders differ. The r and k naming conventions describe parameter families, not a ranking of security. See <a href="https://www.secg.org/sec2-v2.pdf">SEC 2 v2.0, §2.1 and §2.4</a>.',
+    ],
+    [
+      'X25519 vs Ed25519',
+      '<a href="https://www.rfc-editor.org/rfc/rfc7748.html#section-5">X25519</a> is a Diffie-Hellman function using Curve25519. <a href="https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1">Ed25519</a> is a signature scheme using the related twisted Edwards form. Their public keys are both 32 bytes, but encode different values and are not interchangeable by relabelling.',
+    ],
+    [
       'Generator / base point (G)',
-      'A fixed, publicly agreed point on the curve. Every key is some secret whole-number multiple of G. Both parties in a handshake start from the same G.',
+      'A fixed, publicly agreed point on the curve. A public point Q = k·G is a secret whole-number multiple of G. Both parties in this ECDH demonstration start from the same G.',
     ],
     [
       'Subgroup order (n)',
@@ -1091,6 +1103,7 @@ function buildAppMarkup(state: AppState): string {
           </div>
           <p class="panel-note">These classical curves do not provide post-quantum protection. Quantum risk is separate from the policy and advisory facts below. The mini-plots are small-field analogs that preserve equation family, not production-field coordinates.</p>
         </div>
+        <p><strong>Read the names separately:</strong> P-256 (secp256r1) and secp256k1 are different curves; ECDH, ECDSA and Schnorr are different uses of a curve. Bitcoin uses secp256k1 for both ECDSA and <a href="https://bips.dev/340/">BIP 340 Schnorr signatures</a>. A 256-bit field size is not 256 bits of security: <a href="https://www.secg.org/sec2-v2.pdf">SEC 2 Table 1</a> assigns both curves an approximate 128-bit classical strength. That comparison assumes the relevant mathematical problems remain hard.</p>
         ${glossaryMarkup()}
         ${provenanceMarkup()}
         ${curvePolicyStatusMarkup()}
@@ -1118,6 +1131,10 @@ function buildAppMarkup(state: AppState): string {
       <section class="curve-further-reading" aria-labelledby="curve-further-reading-heading">
         <h2 id="curve-further-reading-heading">Further reading</h2>
         <ul>
+          <li><a href="https://www.secg.org/sec2-v2.pdf">SEC 2 v2.0</a> — primary definitions of secp256k1 and secp256r1, including their distinct domain parameters and classical strength estimates.</li>
+          <li><a href="https://www.rfc-editor.org/rfc/rfc7748.html">RFC 7748</a> and <a href="https://www.rfc-editor.org/rfc/rfc8032.html">RFC 8032</a> — X25519 key agreement and Ed25519 signatures, with their own encodings.</li>
+          <li><a href="https://ceoeconomy.com/article/elliptic-curve-cryptography-explained-ecdsa-bitcoin-quantum">CEO Economy: Elliptic curve cryptography explained</a> (10 December 2026) — secondary overview of the arithmetic, applications and recent reporting; the dated primary sources below establish the scope of official actions.</li>
+          <li><a href="https://ashutoshkumars1ngh.medium.com/explaining-secp256k1-vs-p-256-secp256r1-7de00ce834a9">Ashutoshkumarsingh: Explaining secp256k1 vs P-256</a> (25 January 2026) — secondary comparison. Its deployment recommendations predate the December policy changes; use the primary specifications and dated notices for those decisions.</li>
           <li><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status · Dec 2026 — shared text and primary sources</a>. OFFICIAL ACTION, REPORTED, and NOT NAMED remain distinct; source-access details are recorded in the shared text.</li>
           <li><a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">Chrome Root Program: P-256 CA keys</a> — scope, timing, and the distinction between CA and leaf keys.</li>
           <li><a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">Ethereum Foundation: BN254 warning</a> — a separate advisory, not a finding about the curves demonstrated here.</li>
