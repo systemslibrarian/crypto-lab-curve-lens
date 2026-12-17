@@ -55,6 +55,8 @@ The demo has five interactive panels. Panel 1 (Curve Explorer) starts with a **R
 
 **Research note for Panel 3.** [Liu, Zhang and Ren, ePrint 2026/3020](https://opencryptology.org/2026/3020) (23 November 2026, preprint) report a conditional classical algorithm with subexponential asymptotic running time for prime-order elliptic curves over prime fields. The result depends on an earlier Boolean tensor contraction construction. The paper does not demonstrate practical key recovery on P-256.
 
+[Elliptic Curve Discrete Logarithms in L[1/2] Time, Kaiyi Zhang, v1](https://hexagonmath.org/2612.02490v1) (15 December 2026) claims a classical asymptotic result. The author reports a formal result with an unspecified constant and gives a separate argument for an explicit bound without end-to-end formal verification. The preprint awaits human review and does not demonstrate practical key recovery on P-256 or secp256k1.
+
 The explorer grid is fully keyboard-navigable (Tab to focus the grid, arrow keys to move between points, Enter to select), and the current view — selected points, scalar, and chosen curves — is encoded in the URL, so "Copy shareable link" reproduces exactly what you're looking at.
 
 ## What Can Go Wrong
