@@ -112,7 +112,7 @@ export const REAL_CURVES: Record<RealCurveId, RealCurveMeta> = {
       'SafeCurves: does not satisfy all SafeCurves criteria. Source: safecurves.cr.yp.to.',
     useCases: 'TLS certificates, WebAuthn, government and enterprise ECDSA/ECDH deployments',
     recommendedStatus: 'Acceptable where interoperability requires it',
-    shorStatus: 'Broken by Shor on a fault-tolerant quantum computer',
+    shorStatus: 'Vulnerable to Shor on a sufficiently large, fault-tolerant quantum computer',
     standards: 'FIPS 186-5, SP 800-186',
   },
   curve25519: {
@@ -126,7 +126,7 @@ export const REAL_CURVES: Record<RealCurveId, RealCurveMeta> = {
     safeCurves: 'SafeCurves: passes SafeCurves. Source: safecurves.cr.yp.to.',
     useCases: 'X25519 key agreement in TLS, Signal, WireGuard, MLS, Noise-based protocols',
     recommendedStatus: 'Recommended for new key agreement protocols',
-    shorStatus: 'Broken by Shor on a fault-tolerant quantum computer',
+    shorStatus: 'Vulnerable to Shor on a sufficiently large, fault-tolerant quantum computer',
     standards: 'RFC 7748',
   },
   secp256k1: {
@@ -142,7 +142,7 @@ export const REAL_CURVES: Record<RealCurveId, RealCurveMeta> = {
       'SafeCurves: does not satisfy all SafeCurves criteria. Source: safecurves.cr.yp.to.',
     useCases: 'Bitcoin, Ethereum, Schnorr and ECDSA signatures in cryptocurrency systems',
     recommendedStatus: 'Acceptable when the surrounding ecosystem requires it',
-    shorStatus: 'Broken by Shor on a fault-tolerant quantum computer',
+    shorStatus: 'Vulnerable to Shor on a sufficiently large, fault-tolerant quantum computer',
     standards: 'SEC 2 v2.0',
   },
   brainpoolP256r1: {
@@ -158,7 +158,7 @@ export const REAL_CURVES: Record<RealCurveId, RealCurveMeta> = {
     useCases:
       'German BSI-aligned government and eID systems, some European smartcards and TLS deployments',
     recommendedStatus: 'Acceptable where a verifiably-seeded curve is required',
-    shorStatus: 'Broken by Shor on a fault-tolerant quantum computer',
+    shorStatus: 'Vulnerable to Shor on a sufficiently large, fault-tolerant quantum computer',
     standards: 'RFC 5639, RFC 7027',
   },
 };
