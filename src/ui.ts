@@ -481,7 +481,7 @@ function comparisonCards(): string {
             </div>
             <div>
               <dt>Post-quantum status</dt>
-              <dd>Not post-quantum: Shor's algorithm applies on a sufficiently large fault-tolerant quantum computer.</dd>
+              <dd>Not post-quantum: Shor's algorithm applies on a sufficiently large fault-tolerant quantum computer. Quantum computers exist today, but this capability at deployed key sizes has yet to be publicly demonstrated.</dd>
             </div>
           </dl>
         </article>
