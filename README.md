@@ -138,3 +138,13 @@ _"So whether you eat or drink or whatever you do, do it all for the glory of God
 [nyt]: https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html
 [nyt-copy]: https://www.inquirer.com/news/nation-world/ai-national-security-break-encryption-elliptic-curve-cryptography-anthropic-openai-china-20261208.html
 [joint]: https://www.anthropic.com/news/joint-statement-cryptography
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Curve domain parameters.** Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. [doi:10.6028/nist.sp.800-186](https://doi.org/10.6028/nist.sp.800-186). The published curve-domain-parameter reference for comparison with the teaching models.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

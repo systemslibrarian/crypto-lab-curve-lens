@@ -1,0 +1,28 @@
+{
+  "checkedUtc": "2026-12-21T14:36:23.553718+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.6028/nist.sp.800-186",
+      "crossrefDoi": "10.6028/nist.sp.800-186",
+      "title": "Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters",
+      "crossrefTitle": ["Recommendations for Discrete Logarithm-based Cryptography:"],
+      "crossrefSubtitle": ["Elliptic Curve Domain Parameters"],
+      "authors": [
+        "Lily Chen",
+        "Dustin Moody",
+        "Andrew Regenscheid",
+        "Angela Robinson",
+        "Karen Randall"
+      ],
+      "year": 2023,
+      "publisher": "National Institute of Standards and Technology",
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/186/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/nist.sp.800-186",
+      "catalogId": "CL18993",
+      "catalogRowAtCheck": 44026,
+      "editionNote": "Cites the February 2023 final publication. The publisher lists potential future corrections in a December 2026 planning note; this check records bibliographic metadata, not an errata or security review.",
+      "citation": "Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023."
+    }
+  ]
+}

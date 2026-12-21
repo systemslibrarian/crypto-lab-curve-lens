@@ -1,0 +1,10 @@
+[
+  {
+    "doi": "10.6028/nist.sp.800-186",
+    "citation": "Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023.",
+    "catalogId": "CL18993",
+    "checkedUtc": "2026-12-21",
+    "label": "Curve domain parameters",
+    "note": "The published curve-domain-parameter reference for comparison with the teaching models."
+  }
+]
