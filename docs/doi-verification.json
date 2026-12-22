@@ -6,12 +6,8 @@
       "doi": "10.6028/nist.sp.800-186",
       "crossrefDoi": "10.6028/nist.sp.800-186",
       "title": "Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters",
-      "crossrefTitle": [
-        "Recommendations for Discrete Logarithm-based Cryptography:"
-      ],
-      "crossrefSubtitle": [
-        "Elliptic Curve Domain Parameters"
-      ],
+      "crossrefTitle": ["Recommendations for Discrete Logarithm-based Cryptography:"],
+      "crossrefSubtitle": ["Elliptic Curve Domain Parameters"],
       "authors": [
         "Lily Chen",
         "Dustin Moody",
@@ -31,11 +27,7 @@
     {
       "doi": "10.17487/RFC7748",
       "title": "Elliptic Curves for Security",
-      "authors": [
-        "A. Langley",
-        "M. Hamburg",
-        "S. Turner"
-      ],
+      "authors": ["A. Langley", "M. Hamburg", "S. Turner"],
       "editors": [],
       "year": 2016,
       "publisher": "RFC Editor",
@@ -51,9 +43,7 @@
     {
       "doi": "10.1007/11745853_14",
       "title": "Curve25519: New Diffie-Hellman Speed Records",
-      "authors": [
-        "Daniel J. Bernstein"
-      ],
+      "authors": ["Daniel J. Bernstein"],
       "editors": [],
       "year": 2006,
       "publisher": "Springer Berlin Heidelberg",
@@ -69,9 +59,7 @@
     {
       "doi": "10.1007/3-540-39799-X_31",
       "title": "Use of Elliptic Curves in Cryptography",
-      "authors": [
-        "Victor S. Miller"
-      ],
+      "authors": ["Victor S. Miller"],
       "editors": [],
       "year": 1986,
       "publisher": "Springer Berlin Heidelberg",
@@ -89,10 +77,7 @@
     {
       "doi": "10.17487/RFC5639",
       "title": "Elliptic Curve Cryptography (ECC) Brainpool Standard Curves and Curve Generation",
-      "authors": [
-        "M. Lochter",
-        "J. Merkle"
-      ],
+      "authors": ["M. Lochter", "J. Merkle"],
       "editors": [],
       "year": 2010,
       "publisher": "RFC Editor",
