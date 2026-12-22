@@ -1,13 +1,17 @@
 {
-  "checkedUtc": "2026-12-21T14:36:23.553718+00:00",
+  "checkedUtc": "2026-12-22T03:55:51.004660+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
       "doi": "10.6028/nist.sp.800-186",
       "crossrefDoi": "10.6028/nist.sp.800-186",
       "title": "Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters",
-      "crossrefTitle": ["Recommendations for Discrete Logarithm-based Cryptography:"],
-      "crossrefSubtitle": ["Elliptic Curve Domain Parameters"],
+      "crossrefTitle": [
+        "Recommendations for Discrete Logarithm-based Cryptography:"
+      ],
+      "crossrefSubtitle": [
+        "Elliptic Curve Domain Parameters"
+      ],
       "authors": [
         "Lily Chen",
         "Dustin Moody",
@@ -23,6 +27,122 @@
       "catalogRowAtCheck": 44026,
       "editionNote": "Cites the February 2023 final publication. The publisher lists potential future corrections in a December 2026 planning note; this check records bibliographic metadata, not an errata or security review.",
       "citation": "Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023."
+    },
+    {
+      "doi": "10.17487/RFC7748",
+      "title": "Elliptic Curves for Security",
+      "authors": [
+        "A. Langley",
+        "M. Hamburg",
+        "S. Turner"
+      ],
+      "editors": [],
+      "year": 2016,
+      "publisher": "RFC Editor",
+      "citation": "A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc7748",
+      "catalogId": "CL18696",
+      "checkedUtc": "2026-12-22T03:55:50.998859+00:00",
+      "crossrefDoi": "10.17487/rfc7748",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC7748",
+      "catalogRowAtCheck": 43729,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only."
+    },
+    {
+      "doi": "10.1007/11745853_14",
+      "title": "Curve25519: New Diffie-Hellman Speed Records",
+      "authors": [
+        "Daniel J. Bernstein"
+      ],
+      "editors": [],
+      "year": 2006,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Daniel J. Bernstein. Curve25519: New Diffie-Hellman Speed Records. PKC 2006, LNCS 3958, pp. 207–228, 2006.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/11745853_14",
+      "catalogId": "CL10186",
+      "checkedUtc": "2026-12-22T03:55:51.000575+00:00",
+      "crossrefDoi": "10.1007/11745853_14",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/11745853_14",
+      "catalogRowAtCheck": 33599,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only."
+    },
+    {
+      "doi": "10.1007/3-540-39799-X_31",
+      "title": "Use of Elliptic Curves in Cryptography",
+      "authors": [
+        "Victor S. Miller"
+      ],
+      "editors": [],
+      "year": 1986,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Victor S. Miller. Use of Elliptic Curves in Cryptography. CRYPTO ’85, LNCS 218, pp. 417–426, 1986.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-39799-X_31",
+      "catalogId": "CL10134",
+      "checkedUtc": "2026-12-22T03:55:51.003380+00:00",
+      "crossrefDoi": "10.1007/3-540-39799-x_31",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-39799-X_31",
+      "primaryMetadataSource": "https://link.springer.com/chapter/10.1007/3-540-39799-X_31",
+      "editionNote": "CRYPTO 1985 proceedings published in 1986, following the publisher citation and copyright. Crossref omits the issued year; the 2000 online archive date is not used as the original publication year.",
+      "catalogRowAtCheck": 28406,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current catalog. Reading uses the 1986 published proceedings edition of the CRYPTO 1985 contribution, not the later online archive date."
+    },
+    {
+      "doi": "10.17487/RFC5639",
+      "title": "Elliptic Curve Cryptography (ECC) Brainpool Standard Curves and Curve Generation",
+      "authors": [
+        "M. Lochter",
+        "J. Merkle"
+      ],
+      "editors": [],
+      "year": 2010,
+      "publisher": "RFC Editor",
+      "citation": "M. Lochter, J. Merkle. Elliptic Curve Cryptography (ECC) Brainpool Standard Curves and Curve Generation. RFC 5639, RFC Editor, 2010.",
+      "officialSource": "https://www.rfc-editor.org/rfc/rfc5639.html",
+      "catalogId": null,
+      "checkedUtc": "2026-12-22T03:55:51.004629+00:00",
+      "crossrefDoi": "10.17487/rfc5639",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC5639",
+      "editionNote": "Current Master Catalog identity remains unresolved; published RFC metadata verified, no identifier inferred, and this extra source is not counted among the four catalog-selected DOI works.",
+      "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T03:55:51.004656+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.6028/nist.sp.800-186",
+        "catalogId": "CL18993",
+        "catalogRowAtCheck": 44026,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "The published curve-domain-parameter reference for comparison with the teaching models."
+      },
+      {
+        "doi": "10.17487/RFC7748",
+        "catalogId": "CL18696",
+        "catalogRowAtCheck": 43729,
+        "catalogReviewStatusAtCheck": "Read",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "Defines X25519 function and encoding requirements used by the Curve25519 key-agreement path. It is distinct from the short-Weierstrass arithmetic used by the other displayed curves."
+      },
+      {
+        "doi": "10.1007/11745853_14",
+        "catalogId": "CL10186",
+        "catalogRowAtCheck": 33599,
+        "catalogReviewStatusAtCheck": "Read",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "Bernstein’s original Curve25519 construction paper gives the design and implementation lineage for the X25519 path. RFC 7748 separately fixes the interoperable function and input/output rules."
+      },
+      {
+        "doi": "10.1007/3-540-39799-X_31",
+        "catalogId": "CL10134",
+        "catalogRowAtCheck": 28406,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current catalog. Reading uses the 1986 published proceedings edition of the CRYPTO 1985 contribution, not the later online archive date.",
+        "selectionReason": "Miller’s original elliptic-curve key-agreement proposal gives the construction lineage for exchanging curve points. It predates the specific curves and profiles compared here."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four catalog DOI readings for format-preserving encryption, nonce-misuse-resistant authenticated encryption and curve implementations. Defining standards and original construction publications selected for explicit layers. Historical or adjacent designs are identified; no cryptanalytic research, hardness assessment or new scientific acceptance credit."
 }

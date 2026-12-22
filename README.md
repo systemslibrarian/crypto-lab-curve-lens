@@ -144,6 +144,10 @@ _"So whether you eat or drink or whatever you do, do it all for the glory of God
 <!-- BEGIN GENERATED FURTHER READING -->
 
 - **Curve domain parameters.** Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. [doi:10.6028/nist.sp.800-186](https://doi.org/10.6028/nist.sp.800-186). The published curve-domain-parameter reference for comparison with the teaching models.
+- **X25519 key-agreement function.** A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). Defines X25519 function and encoding requirements used by the Curve25519 key-agreement path. It is distinct from the short-Weierstrass arithmetic used by the other displayed curves.
+- **Original Curve25519 design.** Daniel J. Bernstein. Curve25519: New Diffie-Hellman Speed Records. PKC 2006, LNCS 3958, pp. 207–228, 2006. [doi:10.1007/11745853_14](https://doi.org/10.1007/11745853_14). Bernstein’s original Curve25519 construction paper gives the design and implementation lineage for the X25519 path. RFC 7748 separately fixes the interoperable function and input/output rules.
+- **Original elliptic-curve key-agreement proposal.** Victor S. Miller. Use of Elliptic Curves in Cryptography. CRYPTO ’85, LNCS 218, pp. 417–426, 1986. [doi:10.1007/3-540-39799-X_31](https://doi.org/10.1007/3-540-39799-X_31). Miller’s original elliptic-curve key-agreement proposal gives the construction lineage for exchanging curve points. It predates the specific curves and profiles compared here.
+- **Brainpool domain parameters.** M. Lochter, J. Merkle. Elliptic Curve Cryptography (ECC) Brainpool Standard Curves and Curve Generation. RFC 5639, RFC Editor, 2010. [doi:10.17487/RFC5639](https://doi.org/10.17487/RFC5639). Specifies the Brainpool parameters, including the brainpoolP256r1 group displayed by this lab. NIST SP 800-186 covers a separate set of recommended curve parameters.
 
 <!-- END GENERATED FURTHER READING -->
 
