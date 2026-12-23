@@ -89,6 +89,59 @@
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC5639",
       "editionNote": "Current Master Catalog identity remains unresolved; published RFC metadata verified, no identifier inferred, and this extra source is not counted among the four catalog-selected DOI works.",
       "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred."
+    },
+    {
+      "doi": "10.1090/s0025-5718-1978-0491431-9",
+      "title": "Monte Carlo Methods for Index Computation (mod p)",
+      "authors": ["John M. Pollard"],
+      "year": 1978,
+      "venue": "Mathematics of Computation",
+      "publisher": "American Mathematical Society",
+      "citation": "John M. Pollard. Monte Carlo Methods for Index Computation (mod p). Mathematics of Computation 32(143), pp. 918–924, 1978.",
+      "catalogId": "CL18614",
+      "checkedUtc": "2026-12-23T20:42:34+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1090/s0025-5718-1978-0491431-9",
+      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row and OpenAlex. Bibliographic work/edition identity only."
+    },
+    {
+      "doi": "10.1007/3-540-69053-0_18",
+      "title": "Lower Bounds for Discrete Logarithms and Related Problems",
+      "authors": ["Victor Shoup"],
+      "year": 1997,
+      "venue": "Advances in Cryptology – EUROCRYPT 1997",
+      "publisher": "Springer Science+Business Media",
+      "citation": "Victor Shoup. Lower Bounds for Discrete Logarithms and Related Problems. Advances in Cryptology – EUROCRYPT ’97, pp. 256–266, 1997.",
+      "catalogId": "CL16293",
+      "checkedUtc": "2026-12-23T20:42:34+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-69053-0_18",
+      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row and OpenAlex. Bibliographic work/edition identity only."
+    },
+    {
+      "doi": "10.1007/3-540-68697-5_9",
+      "title": "Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems",
+      "authors": ["Paul C. Kocher"],
+      "year": 1996,
+      "venue": "Advances in Cryptology — CRYPTO ’96",
+      "publisher": "Springer Science+Business Media",
+      "citation": "Paul C. Kocher. Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems. Advances in Cryptology — CRYPTO ’96, pp. 104–113, 1996.",
+      "catalogId": "CL14517",
+      "checkedUtc": "2026-12-23T20:42:34+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-68697-5_9",
+      "catalogIdentityStatus": "Title and DOI match the Master Catalog row, which records no year or authors; year and author taken from OpenAlex. Bibliographic work/edition identity only."
+    },
+    {
+      "doi": "10.1007/s10623-015-0146-7",
+      "title": "Recent progress on the elliptic curve discrete logarithm problem",
+      "authors": ["Steven D. Galbraith", "Pierrick Gaudry"],
+      "year": 2015,
+      "venue": "Designs, Codes and Cryptography",
+      "publisher": "Springer Nature",
+      "citation": "Steven D. Galbraith, Pierrick Gaudry. Recent progress on the elliptic curve discrete logarithm problem. Designs, Codes and Cryptography 78(1), pp. 51–72, 2015.",
+      "catalogId": "EP2015-1022",
+      "checkedUtc": "2026-12-23T20:42:34+00:00",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s10623-015-0146-7",
+      "editionNote": "OpenAlex gives volume 78, issue 1, pages 51–72 and publication date 2015-11-23.",
+      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row and OpenAlex. Bibliographic work/edition identity only."
     }
   ],
   "catalogSelection": {

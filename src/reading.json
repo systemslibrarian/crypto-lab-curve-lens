@@ -73,6 +73,38 @@
     "note": "Bitcoin uses secp256k1 for Schnorr as well as ECDSA signatures; a curve and a signature scheme are separate choices."
   },
   {
+    "label": "Rho method for discrete logarithms",
+    "citation": "John M. Pollard. Monte Carlo Methods for Index Computation (mod p). Mathematics of Computation 32(143), pp. 918–924, 1978.",
+    "doi": "10.1090/s0025-5718-1978-0491431-9",
+    "catalogId": "CL18614",
+    "checkedUtc": "2026-12-23",
+    "note": "Computes discrete logarithms modulo a prime in about √p operations without stored tables, the rho method that Panel 3 and the Challenge apply to curve groups as about √n additions; the paper also gives the kangaroo method for a logarithm known to lie in an interval."
+  },
+  {
+    "label": "Generic-group lower bound",
+    "citation": "Victor Shoup. Lower Bounds for Discrete Logarithms and Related Problems. Advances in Cryptology – EUROCRYPT ’97, pp. 256–266, 1997.",
+    "doi": "10.1007/3-540-69053-0_18",
+    "catalogId": "CL16293",
+    "checkedUtc": "2026-12-23",
+    "note": "The lower bound behind the Attack Challenge: a program that can only add opaque labels finds k after q additions with probability at most about q²/n, so the square-root cost of baby-step giant-step is also a lower bound for generic attacks."
+  },
+  {
+    "label": "Timing attacks on Diffie-Hellman implementations",
+    "citation": "Paul C. Kocher. Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems. Advances in Cryptology — CRYPTO ’96, pp. 104–113, 1996.",
+    "doi": "10.1007/3-540-68697-5_9",
+    "catalogId": "CL14517",
+    "checkedUtc": "2026-12-23",
+    "note": "Timing attacks on implementations of Diffie-Hellman, RSA and DSS; What Can Go Wrong describes the same kind of leak for a variable-time double-and-add loop, whose running time reveals bits of the secret scalar."
+  },
+  {
+    "label": "Survey of elliptic-curve discrete-log algorithms",
+    "citation": "Steven D. Galbraith, Pierrick Gaudry. Recent progress on the elliptic curve discrete logarithm problem. Designs, Codes and Cryptography 78(1), pp. 51–72, 2015.",
+    "doi": "10.1007/s10623-015-0146-7",
+    "catalogId": "EP2015-1022",
+    "checkedUtc": "2026-12-23",
+    "note": "Reviews recent progress on the elliptic-curve discrete logarithm problem; background for weighing new attack claims, such as those in the Panel 3 research note, against the generic Pollard rho bound."
+  },
+  {
     "label": "Overview article",
     "citation": "CEO Economy (10 December 2026).",
     "doi": null,
