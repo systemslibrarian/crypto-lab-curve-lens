@@ -55,7 +55,7 @@ test.describe('student attack challenge', () => {
     await boot(page, 'dark');
     await select(page, 'dlog-small');
     await loadWorked(page);
-    await expect(page.locator('#student-reference-values')).toContainText('Success 1.');
+    await expect(page.locator('#student-reference-values')).toContainText('Success rate 1:');
     expect(await runBatch(page, 10)).toBe(10);
     const download = page.waitForEvent('download');
     await page.locator('#student-export').click();
@@ -73,25 +73,110 @@ test.describe('student attack challenge', () => {
     );
     await expect(page.locator('main #attack-challenge')).toHaveCount(1);
     await expect(page.locator('#student-completed')).toHaveText('10');
+    // The success rate is explained as finding k, not with the shared panel's message and tag.
+    await expect(page.locator('#student-stat-explanation')).toHaveText(
+      /^Success rate is wins \/ completed games: the share of games in which your program returned the secret k\./,
+    );
+    await expect(page.locator('#student-stat-explanation')).not.toContainText('tag');
+    await expect(page.locator('#student-trial')).toContainText('You returned the secret k = ');
+    await expect(page.locator('#student-trace')).toContainText('of 600 additions used');
     expect(errors).toEqual([]);
   });
 
-  test('invalid calls and answers abort the batch', async ({ page }) => {
+  test('invalid calls and answers abort the batch, with the words the student sees', async ({
+    page,
+  }) => {
     await boot(page, 'dark');
-    await select(page, 'dlog-small');
-    for (const code of [
-      'async function attack(oracle) { await oracle.info(null); return 0; }',
-      "async function attack(oracle) { await oracle.add({ a: 'deadbeefdeadbeef', b: 'x' }); return 1; }",
-      'async function attack(oracle) { try { await oracle.info(1); } catch {} return 1; }',
-    ]) {
+    const cases: [string, string, string][] = [
+      [
+        'dlog-small',
+        'async function attack(oracle) { await oracle.info(null); return 0; }',
+        'Return k as an integer from 1 to 598.',
+      ],
+      [
+        'dlog-small',
+        'async function attack(oracle) { return 2.5; }',
+        'Return k as an integer from 1 to 598.',
+      ],
+      [
+        'dlog-medium',
+        "async function attack(oracle) { return 'k'; }",
+        'Return k as an integer from 1 to 64620.',
+      ],
+      [
+        'dlog-small',
+        "async function attack(oracle) { await oracle.add({ a: 'deadbeefdeadbeef', b: 'x' }); return 1; }",
+        'Pass labels this game has given you.',
+      ],
+      [
+        'dlog-small',
+        'async function attack(oracle) { try { await oracle.info(1); } catch {} return 1; }',
+        'Call info(null).',
+      ],
+      [
+        'dlog-starved',
+        'async function attack(oracle) { const { G } = await oracle.info(null); try { for (;;) await oracle.add({ a: G, b: G }); } catch {} return 1; }',
+        'This game allows at most 64 additions.',
+      ],
+      [
+        'dlog-small',
+        'async function attack(oracle) { const { G } = await oracle.info(null); oracle.add({ a: G, b: G }); return 1; }',
+        'Await every oracle call before returning your result.',
+      ],
+    ];
+    for (const [exercise, code, words] of cases) {
+      await select(page, exercise);
       await page.locator('#student-code').fill(code);
       await page.locator('#student-run').click();
       await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error');
+      await expect(page.locator('#student-state'), code).toContainText(words);
       await expect(page.locator('#student-completed')).toHaveText('0');
       await expect(page.locator('#student-errors')).toHaveText('1');
       await expect(page.locator('#student-export')).toBeDisabled();
     }
   });
+
+  for (const width of [1280, NARROW.width]) {
+    test(`exercise names and worked programs fit without cuts or wraps at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await boot(page, 'dark');
+      const room = await page.locator('#student-exercise').evaluate((element) => {
+        const select = element as HTMLSelectElement;
+        const style = getComputedStyle(select);
+        const context = document.createElement('canvas').getContext('2d')!;
+        context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        // Chromium draws the menu arrow inside the right padding of the closed menu.
+        const inner =
+          select.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        return [...select.options].map((option) => ({
+          text: option.text,
+          width: context.measureText(option.text).width,
+          inner,
+        }));
+      });
+      for (const option of room)
+        expect(option.width, option.text).toBeLessThanOrEqual(option.inner);
+      for (const id of ['dlog-small', 'dlog-medium']) {
+        await select(page, id);
+        const lines = await page.locator('#student-worked-code').evaluate((code) => {
+          const pre = code.parentElement!;
+          const style = getComputedStyle(pre);
+          const context = document.createElement('canvas').getContext('2d')!;
+          context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+          const inner =
+            pre.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+          return (code.textContent ?? '')
+            .split('\n')
+            .map((line) => ({ line, width: context.measureText(line).width, inner }));
+        });
+        for (const { line, width: drawn, inner } of lines) {
+          expect(drawn, `${id}: ${line}`).toBeLessThanOrEqual(inner);
+        }
+      }
+    });
+  }
 
   for (const viewport of [{ width: 1280, height: 900 }, NARROW]) {
     test(`challenge states pass the lab's accessibility gate at ${viewport.width}px`, async ({

@@ -183,14 +183,16 @@ export async function createDlogChallenge(
       closed = true;
       const won = pointsEqual(scalarMultiply(group.curve, k, group.generator), target);
       transcript.push({
-        method: 'add',
-        input: `${additions} of ${group.budget}`,
-        output: 'labels',
+        method: 'add, all calls of this game',
+        input: `${additions} of ${group.budget} additions used`,
+        output: 'one label for each addition',
       });
       return {
         won,
         title: won ? 'Discrete log recovered: k·G = Q' : 'Not the discrete log',
-        detail: won ? `k = ${secret}.` : `Your k·G is not Q. The secret was k = ${secret}.`,
+        detail: won
+          ? `You returned the secret k = ${secret}.`
+          : `Your k·G is not Q. The secret was k = ${secret}.`,
         queries: transcript.map((q) => ({ ...q })),
         record: {
           construction: mode,

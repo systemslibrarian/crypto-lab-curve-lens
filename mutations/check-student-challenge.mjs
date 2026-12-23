@@ -25,10 +25,11 @@ import { spawnSync } from 'node:child_process';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const temporary = mkdtempSync(join(tmpdir(), 'curve-lens-challenge-mutations-'));
 const C = 'src/dlog-challenge.ts';
-const TESTS = ['src/dlog-challenge.test.ts'];
+const S = 'src/student-challenge.ts';
+const TESTS = ['src/dlog-challenge.test.ts', 'src/student-challenge.test.ts'];
 const digest = (text) => createHash('sha256').update(text).digest('hex');
 const originals = Object.fromEntries(
-  [C].map((file) => [file, readFileSync(join(root, file), 'utf8')]),
+  [C, S].map((file) => [file, readFileSync(join(root, file), 'utf8')]),
 );
 const lockedRunner = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8')).packages[
   'node_modules/crypto-lab-hidden-bit'
@@ -50,6 +51,20 @@ const owners = {
     'rejects a result while a query is outstanding, and closes after finish',
   'game stays open after finish':
     'rejects a result while a query is outstanding, and closes after finish',
+  'k and labels from Math.random':
+    'draws k and the labels from crypto.getRandomValues, fresh in every game',
+  'taken label reused for another point':
+    'gives different points different labels, and draws again when a label is taken',
+  'medium budget raised': 'publishes the order and the budget of every exercise',
+  'answer 0 accepted': 'refuses unknown labels and malformed calls with exact messages',
+  'fractional answer accepted': 'refuses unknown labels and malformed calls with exact messages',
+  'dispose leaves the game open': 'closes the game when the page disposes of it',
+  'additions not counted in the record':
+    'reports a win and a loss with their own title, detail, transcript and record',
+  'loss reported with the win title':
+    'reports a win and a loss with their own title, detail, transcript and record',
+  'shared forgery explanation shown':
+    'explains the success rate as finding k, also after a change of exercise',
 };
 
 /** [name, [[file, before, after], ...]] — each anchor must occur exactly once. */
@@ -98,6 +113,42 @@ const mutations = [
       ],
     ],
   ],
+  [
+    'k and labels from Math.random',
+    [
+      [
+        C,
+        'randomBytes: (n) => crypto.getRandomValues(new Uint8Array(n)),',
+        'randomBytes: (n) => Uint8Array.from({ length: n }, () => Math.floor(Math.random() * 256)),',
+      ],
+    ],
+  ],
+  ['taken label reused for another point', [[C, 'if (!pointOf.has(candidate)) {', 'if (true) {']]],
+  ['medium budget raised', [[C, 'order: 64621, budget: 600 },', 'order: 64621, budget: 6000 },']]],
+  ['answer 0 accepted', [[C, 'raw < 1 ||', 'raw < 0 ||']]],
+  [
+    'fractional answer accepted',
+    [[C, "typeof raw !== 'number' || !Number.isInteger(raw) ||", "typeof raw !== 'number' ||"]],
+  ],
+  [
+    'dispose leaves the game open',
+    [[C, '    dispose: () => {\n      closed = true;\n    },', '    dispose: () => {},']],
+  ],
+  [
+    'additions not counted in the record',
+    [[C, '          additions,\n', '          additions: 0,\n']],
+  ],
+  [
+    'loss reported with the win title',
+    [
+      [
+        C,
+        "title: won ? 'Discrete log recovered: k·G = Q' : 'Not the discrete log',",
+        "title: 'Discrete log recovered: k·G = Q',",
+      ],
+    ],
+  ],
+  ['shared forgery explanation shown', [[S, '    onMount: explainSuccessRate,\n', '']]],
 ];
 
 const evidence = {

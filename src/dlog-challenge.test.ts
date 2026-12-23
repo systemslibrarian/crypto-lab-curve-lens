@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { enumeratePoints } from './curve';
 import {
   createDlogChallenge,
@@ -74,6 +74,55 @@ describe('discrete-log challenger', () => {
     expect((await g2.finish(78)).won).toBe(false);
   });
 
+  it('publishes the order and the budget of every exercise', async () => {
+    const published: Record<DlogMode, [number, number]> = {
+      small: [599, 600],
+      medium: [64621, 600],
+      starved: [64621, 64],
+    };
+    for (const [mode, expected] of Object.entries(published) as [DlogMode, [number, number]][]) {
+      const game = await createDlogChallenge(mode, seeded(8));
+      const { order, budget } = (await game.oracles.info(null)) as Record<string, number>;
+      expect([order, budget], mode).toEqual(expected);
+      expect([GROUPS[mode].order, GROUPS[mode].budget], mode).toEqual(expected);
+    }
+    expect(GROUPS.starved.curve).toBe(GROUPS.medium.curve);
+    expect(GROUPS.starved.generator).toBe(GROUPS.medium.generator);
+  });
+
+  it('draws k and the labels from crypto.getRandomValues, fresh in every game', async () => {
+    const spy = vi.spyOn(globalThis.crypto, 'getRandomValues');
+    const secrets = new Set<number>();
+    const generators = new Set<string>();
+    try {
+      for (let i = 0; i < 8; i += 1) {
+        const game = await createDlogChallenge('medium');
+        const { G } = (await game.oracles.info(null)) as Record<string, string>;
+        generators.add(G);
+        const outcome = await game.finish(1);
+        secrets.add((outcome.record as Record<string, number>).k);
+      }
+      // 8 games: 1 draw for k (4 bytes, rarely more) and 2 labels (8 bytes each) per game.
+      expect(spy.mock.calls.length).toBeGreaterThanOrEqual(24);
+    } finally {
+      spy.mockRestore();
+    }
+    expect(generators.size).toBe(8);
+    expect(secrets.size).toBeGreaterThan(1);
+  });
+
+  it('gives different points different labels, and draws again when a label is taken', async () => {
+    const bytes = [Uint8Array.of(0, 0, 0, 4), new Uint8Array(8).fill(0xaa)];
+    bytes.push(new Uint8Array(8).fill(0xaa), new Uint8Array(8).fill(0xbb));
+    const rest = seeded(9);
+    const platform: DlogPlatform = { randomBytes: (n) => bytes.shift() ?? rest.randomBytes(n) };
+    const game = await createDlogChallenge('small', platform);
+    const { G, Q } = (await game.oracles.info(null)) as Record<string, string>;
+    expect(G).toBe('aaaaaaaaaaaaaaaa');
+    expect(Q).toBe('bbbbbbbbbbbbbbbb');
+    expect((await game.finish(5)).won).toBe(true);
+  });
+
   it('adds through labels: equal points get equal labels, and G + G + … reaches Q at k', async () => {
     const game = await createDlogChallenge('small', withScalar(5));
     const { G, Q } = (await game.oracles.info(null)) as Record<string, string>;
@@ -103,7 +152,11 @@ describe('discrete-log challenger', () => {
         'Pass labels this game has given you.',
       ],
       ['add', ['x', 'y'], 'add expects { a, b }.'],
+      ['add', null, 'add expects { a, b }.'],
+      ['add', 'deadbeefdeadbeef', 'add expects { a, b }.'],
+      ['add', { a: 'deadbeefdeadbeef' }, 'Pass labels this game has given you.'],
       ['info', 1, 'Call info(null).'],
+      ['info', {}, 'Call info(null).'],
     ];
     for (const [oracle, arg, message] of cases) {
       const g = await createDlogChallenge('small', seeded(4));
@@ -111,7 +164,7 @@ describe('discrete-log challenger', () => {
         (g.oracles as Record<string, (x: unknown) => Promise<unknown>>)[oracle](arg),
       ).rejects.toThrow(message);
     }
-    for (const bad of [0, 599, 1.5, '7', null]) {
+    for (const bad of [0, -1, 599, 600, 1.5, 2 ** 53, Infinity, NaN, '7', [7], null]) {
       const g = await createDlogChallenge('small', seeded(5));
       expect(() => g.parseResult(bad)).toThrow('Return k as an integer from 1 to 598.');
     }
@@ -126,6 +179,44 @@ describe('discrete-log challenger', () => {
     const g2 = await createDlogChallenge('small', seeded(7));
     await g2.finish(1);
     await expect(g2.oracles.info(null)).rejects.toThrow('This game is already closed.');
+  });
+});
+
+describe('game outcome', () => {
+  it('closes the game when the page disposes of it', async () => {
+    const game = await createDlogChallenge('small', seeded(10));
+    game.dispose?.();
+    await expect(game.oracles.info(null)).rejects.toThrow('This game is already closed.');
+  });
+
+  it('reports a win and a loss with their own title, detail, transcript and record', async () => {
+    const game = await createDlogChallenge('small', withScalar(77));
+    const { G } = (await game.oracles.info(null)) as Record<string, string>;
+    for (let i = 0; i < 3; i += 1) await game.oracles.add({ a: G, b: G });
+    const won = await game.finish(77);
+    expect(won.won).toBe(true);
+    expect(won.title).toBe('Discrete log recovered: k·G = Q');
+    expect(won.detail).toBe('You returned the secret k = 77.');
+    expect(won.queries).toEqual([
+      {
+        method: 'add, all calls of this game',
+        input: '3 of 600 additions used',
+        output: 'one label for each addition',
+      },
+    ]);
+    expect(won.record).toEqual({
+      construction: 'small',
+      order: 599,
+      budget: 600,
+      additions: 3,
+      k: 77,
+    });
+    const lost = await (await createDlogChallenge('starved', withScalar(77))).finish(78);
+    expect(lost.won).toBe(false);
+    expect(lost.title).toBe('Not the discrete log');
+    expect(lost.detail).toBe('Your k·G is not Q. The secret was k = 77.');
+    expect(lost.queries[0]?.input).toBe('0 of 64 additions used');
+    expect(lost.record).toMatchObject({ construction: 'starved', additions: 0, k: 77 });
   });
 });
 

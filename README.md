@@ -32,13 +32,13 @@ The comparison table separates NSA inventory status, Chrome CA policy, and the E
 
 ## Attack Challenge
 
-Students write their own discrete-log search in JavaScript, in the shared Crypto Lab student runner (`crypto-lab-hidden-bit`, pinned at a reviewed commit). Points are opaque labels and every addition costs budget (the generic group model).
+Students write their own discrete-log search in JavaScript, in the shared Crypto Lab student runner (`crypto-lab-hidden-bit`, pinned at a reviewed commit). Each game draws a fresh secret k with `crypto.getRandomValues` and publishes Q = k·G. The program never sees coordinates: every point is a random label, `oracle.info(null)` is free, and every `oracle.add({ a, b })` costs 1 of the budget (the generic group model). The program returns k, a whole number from 1 to order − 1, and wins when k·G = Q. The first error stops the batch: an addition past the budget, an unknown label, an answer outside the range, an exception, more than 1,024 calls, or a game longer than 2 seconds.
 
-- **599-point group, 600 additions:** walking the multiples of G finds every k.
-- **64,621-point group, 600 additions:** the walk finds about 0.9%, and baby-step giant-step finds every k.
-- **Control, 64 additions:** baby-step giant-step finds exactly k ≤ 736, about 1.1%, inside the q²/n bound.
+- **599 points, 600 additions:** walking the multiples of G finds every k.
+- **64,621 points, 600 additions:** the walk finds k only when k ≤ 601 (about 0.93%); baby-step giant-step finds every k with at most 521 additions.
+- **Control: only 64 additions:** baby-step giant-step finds exactly k ≤ 736, about 1.1%, inside the q²/n bound (about 6%).
 
-The game, the predictions and the checker's 11 tested mutations are in [docs/attack-challenge.md](docs/attack-challenge.md).
+The game, the predictions and the checker's 20 tested mutations are in [docs/attack-challenge.md](docs/attack-challenge.md).
 
 ## When to Use It
 
