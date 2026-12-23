@@ -226,69 +226,58 @@
         else dedupeBanner();
       })();
     </script>
-    <div id="app" role="application" aria-label="Curve Lens elliptic-curve demo"></div>
-    <!-- BEGIN GENERATED FURTHER READING -->
+    <div class="page-column">
+      <div id="app" role="application" aria-label="Curve Lens elliptic-curve demo"></div>
+      <!-- Further reading and Related demos are written by scripts/reading-sync.mjs (npm run reading:write);
+         prettier leaves this block as the script writes it, so reading:check and the lint check agree. -->
+      <!-- prettier-ignore -->
+      <div class="page-end">
+<!-- BEGIN GENERATED FURTHER READING -->
 
-    <section id="further-reading" aria-labelledby="further-reading-title">
-      <h2 id="further-reading-title">Further reading</h2>
-      <p>
-        Construction specifications and defensive implementation references for the components named
-        below.
-      </p>
-      <ul>
-        <li>
-          <strong>Curve domain parameters.</strong> Lily Chen, Dustin Moody, Andrew Regenscheid,
-          Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography:
-          Elliptic Curve Domain Parameters. NIST SP 800-186, 2023.
-          <a
-            href="https://doi.org/10.6028/nist.sp.800-186"
-            target="_blank"
-            rel="noopener noreferrer"
-            >doi:10.6028/nist.sp.800-186</a
-          >. The published curve-domain-parameter reference for comparison with the teaching models.
-        </li>
-        <li>
-          <strong>X25519 key-agreement function.</strong> A. Langley, M. Hamburg, S. Turner.
-          Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.
-          <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer"
-            >doi:10.17487/RFC7748</a
-          >. Defines X25519 function and encoding requirements used by the Curve25519 key-agreement
-          path. It is distinct from the short-Weierstrass arithmetic used by the other displayed
-          curves.
-        </li>
-        <li>
-          <strong>Original Curve25519 design.</strong> Daniel J. Bernstein. Curve25519: New
-          Diffie-Hellman Speed Records. PKC 2006, LNCS 3958, pp. 207–228, 2006.
-          <a href="https://doi.org/10.1007/11745853_14" target="_blank" rel="noopener noreferrer"
-            >doi:10.1007/11745853_14</a
-          >. Bernstein’s original Curve25519 construction paper gives the design and implementation
-          lineage for the X25519 path. RFC 7748 separately fixes the interoperable function and
-          input/output rules.
-        </li>
-        <li>
-          <strong>Original elliptic-curve key-agreement proposal.</strong> Victor S. Miller. Use of
-          Elliptic Curves in Cryptography. CRYPTO ’85, LNCS 218, pp. 417–426, 1986.
-          <a
-            href="https://doi.org/10.1007/3-540-39799-X_31"
-            target="_blank"
-            rel="noopener noreferrer"
-            >doi:10.1007/3-540-39799-X_31</a
-          >. Miller’s original elliptic-curve key-agreement proposal gives the construction lineage
-          for exchanging curve points. It predates the specific curves and profiles compared here.
-        </li>
-        <li>
-          <strong>Brainpool domain parameters.</strong> M. Lochter, J. Merkle. Elliptic Curve
-          Cryptography (ECC) Brainpool Standard Curves and Curve Generation. RFC 5639, RFC Editor,
-          2010.
-          <a href="https://doi.org/10.17487/RFC5639" target="_blank" rel="noopener noreferrer"
-            >doi:10.17487/RFC5639</a
-          >. Specifies the Brainpool parameters, including the brainpoolP256r1 group displayed by
-          this lab. NIST SP 800-186 covers a separate set of recommended curve parameters.
-        </li>
-      </ul>
-    </section>
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Curve domain parameters.</strong> Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. <a href="https://doi.org/10.6028/nist.sp.800-186" target="_blank" rel="noopener noreferrer">doi:10.6028/nist.sp.800-186</a>. The published curve-domain-parameter reference for comparison with the teaching models.</li>
+      <li><strong>X25519 key-agreement function.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. Defines X25519 function and encoding requirements used by the Curve25519 key-agreement path. It is distinct from the short-Weierstrass arithmetic used by the other displayed curves.</li>
+      <li><strong>Original Curve25519 design.</strong> Daniel J. Bernstein. Curve25519: New Diffie-Hellman Speed Records. PKC 2006, LNCS 3958, pp. 207–228, 2006. <a href="https://doi.org/10.1007/11745853_14" target="_blank" rel="noopener noreferrer">doi:10.1007/11745853_14</a>. Bernstein’s original Curve25519 construction paper gives the design and implementation lineage for the X25519 path. RFC 7748 separately fixes the interoperable function and input/output rules.</li>
+      <li><strong>Original elliptic-curve key-agreement proposal.</strong> Victor S. Miller. Use of Elliptic Curves in Cryptography. CRYPTO ’85, LNCS 218, pp. 417–426, 1986. <a href="https://doi.org/10.1007/3-540-39799-X_31" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-39799-X_31</a>. Miller’s original elliptic-curve key-agreement proposal gives the construction lineage for exchanging curve points. It predates the specific curves and profiles compared here.</li>
+      <li><strong>Brainpool domain parameters.</strong> M. Lochter, J. Merkle. Elliptic Curve Cryptography (ECC) Brainpool Standard Curves and Curve Generation. RFC 5639, RFC Editor, 2010. <a href="https://doi.org/10.17487/RFC5639" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5639</a>. Specifies the Brainpool parameters, including the brainpoolP256r1 group displayed by this lab. NIST SP 800-186 covers a separate set of recommended curve parameters.</li>
+      <li><strong>secp256k1 and secp256r1 definitions.</strong> Cited by this lab for §2.1, §2.4 and Table 1. <a href="https://www.secg.org/sec2-v2.pdf" target="_blank" rel="noopener noreferrer">SEC 2 v2.0</a>. Primary definitions of secp256k1 and secp256r1, including their distinct domain parameters and classical strength estimates. P-256 is secp256r1, not secp256k1. Both use 256-bit prime fields, but their domain parameters differ; SEC 2 Table 1 gives each an approximate 128-bit classical strength under its assumptions. The r and k labels are parameter-family names, not a ranking of security.</li>
+      <li><strong>X25519 and Ed25519.</strong> Read beside RFC 7748, listed above. <a href="https://www.rfc-editor.org/rfc/rfc8032.html" target="_blank" rel="noopener noreferrer">RFC 8032</a>. X25519 key agreement and Ed25519 signatures, with their own encodings. X25519 agrees on key material; Ed25519 signs messages. Their 32-byte public keys encode different values despite the related curves.</li>
+      <li><strong>Schnorr signatures on secp256k1.</strong> Bitcoin Improvement Proposal. <a href="https://bips.dev/340/" target="_blank" rel="noopener noreferrer">BIP 340</a>. Bitcoin uses secp256k1 for Schnorr as well as ECDSA signatures; a curve and a signature scheme are separate choices.</li>
+      <li><strong>Overview article.</strong> CEO Economy (10 December 2026). <a href="https://ceoeconomy.com/article/elliptic-curve-cryptography-explained-ecdsa-bitcoin-quantum" target="_blank" rel="noopener noreferrer">CEO Economy: Elliptic curve cryptography explained</a>. Secondary overview of the arithmetic, applications and recent reporting; the dated primary sources below establish the scope of official actions. Use the primary references for exact technical details.</li>
+      <li><strong>Comparison article.</strong> Ashutoshkumarsingh (25 January 2026). <a href="https://ashutoshkumars1ngh.medium.com/explaining-secp256k1-vs-p-256-secp256r1-7de00ce834a9" target="_blank" rel="noopener noreferrer">Ashutoshkumarsingh: Explaining secp256k1 vs P-256</a>. Secondary comparison. Its deployment recommendations predate the December policy changes; use the primary specifications and dated notices for those decisions.</li>
+      <li><strong>Curve status notice.</strong> Shared Crypto Lab notice, reviewed 12 December 2026. <a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md" target="_blank" rel="noopener noreferrer">Curve status · Dec 2026 — shared text and primary sources</a>. OFFICIAL ACTION, REPORTED, and NOT NAMED remain distinct; source-access details are recorded in the shared text. Its links remain available after dismissal of the notice.</li>
+      <li><strong>Chrome policy on P-256 CA keys.</strong> Chrome Root Program announcement. <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o" target="_blank" rel="noopener noreferrer">Chrome Root Program: P-256 CA keys</a>. Scope, timing, and the distinction between CA and leaf keys, including intermediates.</li>
+      <li><strong>Ethereum Foundation advisory.</strong> Published 6 December 2026. <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning" target="_blank" rel="noopener noreferrer">Ethereum Foundation: BN254 warning</a>. A separate advisory, not a finding about the curves demonstrated here.</li>
+    </ul>
+  </section>
 
-    <!-- END GENERATED FURTHER READING -->
+<!-- END GENERATED FURTHER READING -->
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/">Point Arithmetic</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-key-exchange/">Key Exchange</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-curve448/">Curve448</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-x3dh-wire/">X3DH Wire</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ratchet-wire/">Ratchet Wire</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hybrid-wire/">Hybrid Wire</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+      </div>
+      <footer class="scripture-footer">
+        <p>
+          So whether you eat or drink or whatever you do, do it all for the glory of God. — 1
+          Corinthians 10:31
+        </p>
+      </footer>
+    </div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

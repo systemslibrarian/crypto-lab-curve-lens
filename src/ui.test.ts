@@ -90,6 +90,29 @@ describe('app rendering', () => {
   });
 });
 
+describe('exhibit strip', () => {
+  it('links every panel in page order, with the Challenge last', () => {
+    const root = mount();
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'));
+    const panels = Array.from(root.querySelectorAll('#main-content > .panel'));
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(
+      panels.map((panel) => `#${panel.id}`),
+    );
+    expect(links.at(-1)?.getAttribute('href')).toBe('#attack-challenge');
+    // The number is hidden from the accessible name; the title alone names the link.
+    expect(links.at(-1)?.lastChild?.textContent?.trim()).toBe('Challenge');
+    expect(links.at(-1)?.querySelector('[aria-hidden="true"]')?.textContent).toBe('06');
+  });
+
+  it('marks one exhibit as current, also after the page re-renders', () => {
+    const root = mount();
+    const current = () => root.querySelectorAll('.exhibit-strip-item[aria-current="true"]').length;
+    expect(current()).toBe(1);
+    root.querySelector<HTMLButtonElement>('#ecdh-generate')?.click();
+    expect(current()).toBe(1);
+  });
+});
+
 describe('discrete-log challenge', () => {
   it('solves the brute-force search and reveals k', () => {
     const root = mount();

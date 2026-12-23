@@ -138,8 +138,7 @@
   line-height: 1.5;
 }
 
-.curve-status-notice,
-.curve-further-reading {
+.curve-status-notice {
   overflow-wrap: anywhere;
   margin: 1rem 0 1.5rem;
   padding: clamp(1rem, 3vw, 1.6rem);
@@ -252,10 +251,15 @@ select {
   font: inherit;
 }
 
-#app {
+/* One column for the whole page: the lab in #app, Further reading, Related demos and the
+   scripture footer, so all of them share the panels' left and right edges. */
+.page-column {
   width: min(1260px, calc(100vw - 2rem));
   margin: 0 auto;
-  padding: 1.4rem 0 4rem;
+}
+
+#app {
+  padding: 1.4rem 0 0;
 }
 
 .app-shell {
@@ -263,14 +267,109 @@ select {
   gap: 1.2rem;
 }
 
-.app-shell > #main-content {
+.app-shell > * {
   min-width: 0;
+}
+
+.challenge-callout {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background-color: var(--panel);
+  font-weight: 700;
+}
+
+/* A strip link lands its panel just under the sticky top bar. */
+#main-content > .panel {
+  scroll-margin-top: 5rem;
+}
+
+/* ───── Exhibit strip ─────
+   --strip-line is the cell boundary: 3.74:1 on the page, 3.71:1 on a cell, 3.30:1 on a
+   hovered cell. Each cell draws its own top and left line; the list draws the right and
+   bottom edge. The space around the strip is .app-shell's gap. */
+.exhibit-strip {
+  --strip-line: var(--border-control);
+  margin: 0;
+}
+.exhibit-strip > ol,
+.exhibit-strip[role='tablist'] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol {
+  margin: 0;
+}
+.exhibit-strip > ol > li {
+  display: flex;
+}
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: 0.65rem 0.7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+.exhibit-strip-item:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+}
+.exhibit-strip-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.exhibit-strip-item[aria-selected='true'],
+.exhibit-strip-item[aria-current='true'] {
+  border-bottom-color: var(--accent);
+}
+.exhibit-strip-item[aria-selected='true'] .exhibit-strip-num {
+  color: var(--accent);
+}
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role='tablist'] {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role='tablist'] > .exhibit-strip-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 .hero,
 .why-card,
-.panel,
-.footer {
+.panel {
   border: 1px solid var(--border);
   border-radius: 28px;
   background-color: var(--panel);
@@ -301,7 +400,6 @@ select {
 
 .hero-topline,
 .primitive-row,
-.badge-row,
 .hero-actions,
 .mode-toggle,
 .comparison-head {
@@ -313,7 +411,6 @@ select {
 
 .category-chip,
 .primitive-chip,
-.badge-link,
 .github-badge,
 .status-pill,
 .segment,
@@ -325,7 +422,6 @@ select {
 
 .category-chip,
 .primitive-chip,
-.badge-link,
 .github-badge,
 .status-pill {
   padding: 0.48rem 0.86rem;
@@ -337,12 +433,10 @@ select {
 }
 
 .primitive-chip,
-.badge-link,
 .status-pill {
   background-color: var(--accent-soft);
 }
 
-.badge-link,
 .github-badge {
   text-decoration: none;
   border-color: var(--border-control);
@@ -485,8 +579,7 @@ dt {
 }
 
 .why-card,
-.panel,
-.footer {
+.panel {
   padding: 1.45rem;
 }
 
@@ -996,10 +1089,6 @@ select {
   font-size: 0.85rem;
 }
 
-.footer {
-  text-align: center;
-}
-
 /* ───── Real point breakdown (Panel 2) ───── */
 .point-part-label {
   margin-top: 0.3rem;
@@ -1146,30 +1235,23 @@ select {
     grid-template-columns: 1fr;
   }
 
-  .badge-row {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .badge-link {
-    text-align: center;
-  }
-
   .code-block {
     font-size: 0.78rem;
   }
 }
 
 @media (max-width: 640px) {
-  #app {
+  .page-column {
     width: min(100vw - 1rem, 100%);
-    padding: 0.8rem 0 2.5rem;
+  }
+
+  #app {
+    padding: 0.8rem 0 0;
   }
 
   .hero,
   .panel,
-  .why-card,
-  .footer {
+  .why-card {
     border-radius: 22px;
     padding: 1rem;
   }
@@ -1182,13 +1264,11 @@ select {
     font-size: 1.35rem;
   }
 
-  .primitive-row,
-  .badge-row {
+  .primitive-row {
     gap: 0.5rem;
   }
 
   .primitive-chip,
-  .badge-link,
   .category-chip,
   .github-badge,
   .status-pill {
@@ -1217,14 +1297,13 @@ select {
 }
 
 @media (max-width: 400px) {
-  #app {
+  .page-column {
     width: calc(100vw - 0.5rem);
   }
 
   .hero,
   .panel,
-  .why-card,
-  .footer {
+  .why-card {
     border-radius: 16px;
     padding: 0.75rem;
   }
@@ -1286,7 +1365,6 @@ select {
   .ghost-button,
   .primary-button,
   .segment,
-  .badge-link,
   .category-chip,
   .primitive-chip,
   .github-badge,
@@ -1401,33 +1479,77 @@ select {
   background-image: none;
 }
 
+/* ───── The end of the page: Further reading, Related demos, the verse ───── */
 #further-reading,
-#further-reading * {
+.related-demos,
+.scripture-footer {
   box-sizing: border-box;
 }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--panel-strong);
-  color: var(--text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 {
-  margin-top: 0;
+#further-reading h2,
+.related-demos h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+#further-reading > p {
+  margin: 0 0 0.85rem;
+  color: var(--muted);
+  line-height: 1.55;
 }
 #further-reading ul {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
   padding-left: 1.25rem;
-  list-style: disc;
 }
-#further-reading li + li {
-  margin-top: 0.9rem;
+#further-reading li {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
 }
-#further-reading a {
-  color: var(--text);
+.related-demos {
+  margin: 0 0 1.5rem;
+}
+.related-demos ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.related-demos a {
+  display: inline-block;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible {
+  border-color: var(--accent);
   text-decoration: underline;
-  text-underline-offset: 0.12em;
+}
+.scripture-footer {
+  margin: 0;
+  padding: 1.25rem 0 2.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+}
+.scripture-footer p {
+  margin: 0.35rem 0;
+  line-height: 1.55;
+}
+@media (max-width: 480px) {
+  #further-reading {
+    padding: 1rem 0.9rem 0.85rem;
+  }
 }

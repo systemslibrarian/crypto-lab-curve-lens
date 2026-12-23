@@ -38,5 +38,93 @@
     "catalogId": null,
     "checkedUtc": "2026-12-22",
     "note": "Specifies the Brainpool parameters, including the brainpoolP256r1 group displayed by this lab. NIST SP 800-186 covers a separate set of recommended curve parameters."
+  },
+  {
+    "label": "secp256k1 and secp256r1 definitions",
+    "citation": "Cited by this lab for §2.1, §2.4 and Table 1.",
+    "doi": null,
+    "officialSource": "https://www.secg.org/sec2-v2.pdf",
+    "linkLabel": "SEC 2 v2.0",
+    "noDoiReason": "The specification is cited by its official PDF; this repository records no DOI for it.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-12",
+    "note": "Primary definitions of secp256k1 and secp256r1, including their distinct domain parameters and classical strength estimates. P-256 is secp256r1, not secp256k1. Both use 256-bit prime fields, but their domain parameters differ; SEC 2 Table 1 gives each an approximate 128-bit classical strength under its assumptions. The r and k labels are parameter-family names, not a ranking of security."
+  },
+  {
+    "label": "X25519 and Ed25519",
+    "citation": "Read beside RFC 7748, listed above.",
+    "doi": null,
+    "officialSource": "https://www.rfc-editor.org/rfc/rfc8032.html",
+    "linkLabel": "RFC 8032",
+    "noDoiReason": "The RFC is cited by its official RFC Editor page; this repository holds no verified DOI record for it.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-12",
+    "note": "X25519 key agreement and Ed25519 signatures, with their own encodings. X25519 agrees on key material; Ed25519 signs messages. Their 32-byte public keys encode different values despite the related curves."
+  },
+  {
+    "label": "Schnorr signatures on secp256k1",
+    "citation": "Bitcoin Improvement Proposal.",
+    "doi": null,
+    "officialSource": "https://bips.dev/340/",
+    "linkLabel": "BIP 340",
+    "noDoiReason": "A Bitcoin Improvement Proposal without a DOI.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-12",
+    "note": "Bitcoin uses secp256k1 for Schnorr as well as ECDSA signatures; a curve and a signature scheme are separate choices."
+  },
+  {
+    "label": "Overview article",
+    "citation": "CEO Economy (10 December 2026).",
+    "doi": null,
+    "officialSource": "https://ceoeconomy.com/article/elliptic-curve-cryptography-explained-ecdsa-bitcoin-quantum",
+    "linkLabel": "CEO Economy: Elliptic curve cryptography explained",
+    "noDoiReason": "Web article without a DOI.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-12",
+    "note": "Secondary overview of the arithmetic, applications and recent reporting; the dated primary sources below establish the scope of official actions. Use the primary references for exact technical details."
+  },
+  {
+    "label": "Comparison article",
+    "citation": "Ashutoshkumarsingh (25 January 2026).",
+    "doi": null,
+    "officialSource": "https://ashutoshkumars1ngh.medium.com/explaining-secp256k1-vs-p-256-secp256r1-7de00ce834a9",
+    "linkLabel": "Ashutoshkumarsingh: Explaining secp256k1 vs P-256",
+    "noDoiReason": "Web article without a DOI.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-12",
+    "note": "Secondary comparison. Its deployment recommendations predate the December policy changes; use the primary specifications and dated notices for those decisions."
+  },
+  {
+    "label": "Curve status notice",
+    "citation": "Shared Crypto Lab notice, reviewed 12 December 2026.",
+    "doi": null,
+    "officialSource": "https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md",
+    "linkLabel": "Curve status · Dec 2026 — shared text and primary sources",
+    "noDoiReason": "A document in the Crypto Lab repository, without a DOI.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-12",
+    "note": "OFFICIAL ACTION, REPORTED, and NOT NAMED remain distinct; source-access details are recorded in the shared text. Its links remain available after dismissal of the notice."
+  },
+  {
+    "label": "Chrome policy on P-256 CA keys",
+    "citation": "Chrome Root Program announcement.",
+    "doi": null,
+    "officialSource": "https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o",
+    "linkLabel": "Chrome Root Program: P-256 CA keys",
+    "noDoiReason": "A public mailing-list announcement without a DOI.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-12",
+    "note": "Scope, timing, and the distinction between CA and leaf keys, including intermediates."
+  },
+  {
+    "label": "Ethereum Foundation advisory",
+    "citation": "Published 6 December 2026.",
+    "doi": null,
+    "officialSource": "https://blog.ethereum.org/2026/12/06/bn254-security-warning",
+    "linkLabel": "Ethereum Foundation: BN254 warning",
+    "noDoiReason": "A blog post without a DOI.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-12",
+    "note": "A separate advisory, not a finding about the curves demonstrated here."
   }
 ]

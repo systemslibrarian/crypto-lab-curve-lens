@@ -31,6 +31,7 @@ import { renderCurvePlot, renderRealPlane } from './visualizer';
 import { curveSeedProvenance, primeSeedProvenance, nistSeedProvenance } from './sleeve';
 import { placeDlogChallenge } from './student-challenge';
 import { curveStatusNoticeMarkup } from './curve-status-notice';
+import { exhibitStripMarkup, markCurrentExhibit, trackExhibitStrip } from './strip';
 
 type ScalarMode = 'small' | 'real';
 type FieldView = 'reals' | 'field';
@@ -263,15 +264,6 @@ function syncUrl(state: AppState): void {
   const query = params.toString();
   const url = `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`;
   window.history.replaceState(null, '', url);
-}
-
-function badgeLinks(): string {
-  return `
-    <a class="badge-link" href="https://systemslibrarian.github.io/crypto-lab-x3dh-wire/" target="_blank" rel="noreferrer">crypto-lab-x3dh-wire</a>
-    <a class="badge-link" href="https://systemslibrarian.github.io/crypto-lab-ratchet-wire/" target="_blank" rel="noreferrer">crypto-lab-ratchet-wire</a>
-    <a class="badge-link" href="https://systemslibrarian.github.io/crypto-lab-iron-letter/" target="_blank" rel="noreferrer">crypto-lab-iron-letter</a>
-    <a class="badge-link" href="https://systemslibrarian.github.io/crypto-compare/" target="_blank" rel="noreferrer">crypto-compare · Elliptic Curves</a>
-  `;
 }
 
 function primitiveChips(): string {
@@ -1002,6 +994,8 @@ function buildAppMarkup(state: AppState): string {
         >${state.theme === 'dark' ? '🌙' : '☀️'}</button>
       </header>
 
+      <p class="challenge-callout"><a href="#attack-challenge">Challenge — write your own attack in JavaScript and measure it →</a></p>
+      ${exhibitStripMarkup()}
       <main id="main-content">
 
       <aside id="curve-status-2026-12" class="curve-status-notice" aria-labelledby="curve-status-heading" ${curveStatusDismissed ? 'hidden' : ''}>
@@ -1009,11 +1003,7 @@ function buildAppMarkup(state: AppState): string {
         ${curveStatusNoticeMarkup}
       </aside>
 
-      <nav class="badge-row" aria-label="Related demos">
-        ${badgeLinks()}
-      </nav>
-
-      <section class="panel" aria-labelledby="panel1-heading">
+      <section class="panel" id="exhibit-1" aria-labelledby="panel1-heading">
         <div class="panel-header">
           <div>
             <p class="eyebrow">Panel 1</p>
@@ -1070,7 +1060,7 @@ function buildAppMarkup(state: AppState): string {
         </div>
       </section>
 
-      <section class="panel" aria-labelledby="panel2-heading">
+      <section class="panel" id="exhibit-2" aria-labelledby="panel2-heading">
         <div class="panel-header">
           <div>
             <p class="eyebrow">Panel 2</p>
@@ -1084,7 +1074,7 @@ function buildAppMarkup(state: AppState): string {
         </ul>
       </section>
 
-      <section class="panel" aria-labelledby="panel3-heading">
+      <section class="panel" id="exhibit-3" aria-labelledby="panel3-heading">
         <div class="panel-header">
           <div>
             <p class="eyebrow">Panel 3</p>
@@ -1095,7 +1085,7 @@ function buildAppMarkup(state: AppState): string {
         ${ecdlpPanelMarkup(state)}
       </section>
 
-      <section class="panel" aria-labelledby="panel4-heading">
+      <section class="panel" id="exhibit-4" aria-labelledby="panel4-heading">
         <div class="panel-header">
           <div>
             <p class="eyebrow">Panel 4</p>
@@ -1112,7 +1102,7 @@ function buildAppMarkup(state: AppState): string {
         </div>
       </section>
 
-      <section class="panel" aria-labelledby="panel5-heading">
+      <section class="panel" id="exhibit-5" aria-labelledby="panel5-heading">
         <div class="panel-header">
           <div>
             <p class="eyebrow">Panel 5</p>
@@ -1125,28 +1115,10 @@ function buildAppMarkup(state: AppState): string {
         ${toyEcdhMarkup(state)}
         <h3 class="subheading">Now on a real curve</h3>
         ${ecdhPanelMarkup(state)}
-        <p class="crosslink-note">See also <a href="https://systemslibrarian.github.io/crypto-lab-ratchet-wire/" target="_blank" rel="noreferrer">crypto-lab-ratchet-wire</a> and <a href="https://systemslibrarian.github.io/crypto-lab-x3dh-wire/" target="_blank" rel="noreferrer">crypto-lab-x3dh-wire</a>.</p>
-      </section>
-
-      <section class="curve-further-reading" aria-labelledby="curve-further-reading-heading">
-        <h2 id="curve-further-reading-heading">Further reading</h2>
-        <ul>
-          <li><a href="https://www.secg.org/sec2-v2.pdf">SEC 2 v2.0</a> — primary definitions of secp256k1 and secp256r1, including their distinct domain parameters and classical strength estimates.</li>
-          <li><a href="https://www.rfc-editor.org/rfc/rfc7748.html">RFC 7748</a> and <a href="https://www.rfc-editor.org/rfc/rfc8032.html">RFC 8032</a> — X25519 key agreement and Ed25519 signatures, with their own encodings.</li>
-          <li><a href="https://ceoeconomy.com/article/elliptic-curve-cryptography-explained-ecdsa-bitcoin-quantum">CEO Economy: Elliptic curve cryptography explained</a> (10 December 2026) — secondary overview of the arithmetic, applications and recent reporting; the dated primary sources below establish the scope of official actions.</li>
-          <li><a href="https://ashutoshkumars1ngh.medium.com/explaining-secp256k1-vs-p-256-secp256r1-7de00ce834a9">Ashutoshkumarsingh: Explaining secp256k1 vs P-256</a> (25 January 2026) — secondary comparison. Its deployment recommendations predate the December policy changes; use the primary specifications and dated notices for those decisions.</li>
-          <li><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status · Dec 2026 — shared text and primary sources</a>. OFFICIAL ACTION, REPORTED, and NOT NAMED remain distinct; source-access details are recorded in the shared text.</li>
-          <li><a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">Chrome Root Program: P-256 CA keys</a> — scope, timing, and the distinction between CA and leaf keys.</li>
-          <li><a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">Ethereum Foundation: BN254 warning</a> — a separate advisory, not a finding about the curves demonstrated here.</li>
-        </ul>
+        <p class="crosslink-note">See also <a href="https://systemslibrarian.github.io/crypto-lab-ratchet-wire/" target="_blank" rel="noreferrer">crypto-lab-ratchet-wire</a>, <a href="https://systemslibrarian.github.io/crypto-lab-x3dh-wire/" target="_blank" rel="noreferrer">crypto-lab-x3dh-wire</a>, <a href="https://systemslibrarian.github.io/crypto-lab-iron-letter/" target="_blank" rel="noreferrer">crypto-lab-iron-letter</a> and <a href="https://systemslibrarian.github.io/crypto-compare/" target="_blank" rel="noreferrer">crypto-compare · Elliptic Curves</a>.</p>
       </section>
 
       </main>
-
-      <footer class="footer" role="contentinfo">
-        <p class="related-demos">Related demos: <a href="https://systemslibrarian.github.io/crypto-lab-key-exchange/">key-exchange</a> · <a href="https://systemslibrarian.github.io/crypto-lab-curve448/">curve448</a> · <a href="https://systemslibrarian.github.io/crypto-lab-x3dh-wire/">x3dh-wire</a> · <a href="https://systemslibrarian.github.io/crypto-lab-ratchet-wire/">ratchet-wire</a> · <a href="https://systemslibrarian.github.io/crypto-lab-hybrid-wire/">hybrid-wire</a></p>
-        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
-      </footer>
     </div>
   `;
 }
@@ -1511,6 +1483,7 @@ function render(root: HTMLElement, state: AppState): void {
   });
 
   restoreFocus(root, savedFocus);
+  markCurrentExhibit();
 }
 
 export function initApp(root: HTMLElement): void {
@@ -1542,4 +1515,5 @@ export function initApp(root: HTMLElement): void {
   urlSyncEnabled = false;
   render(root, initialState);
   urlSyncEnabled = true;
+  trackExhibitStrip();
 }
