@@ -26,10 +26,12 @@ This is the discrete-log search in the generic group model (Shoup, 1997).
      spends 1 of the budget. No other operation exists.
 4. **It wins by returning k**, a whole number from 1 to n − 1. The checker
    computes k·G with the lab's own arithmetic and compares it with Q.
-5. The first error stops the batch, even when the program catches it: an
-   addition past the budget, a label that this game did not give, an answer
-   outside 1 to n − 1, an exception, more than 1,024 calls in one game, or a
-   game that takes more than 4 seconds.
+5. The first broken rule stops the batch, even when the program catches the
+   error: an addition past the budget, a label that this game did not give, an
+   answer outside 1 to n − 1, more than 1,024 calls in one game, or a game that
+   takes more than 4 seconds.
+6. An exception that the program's own code raises, such as a `KeyError`, stops
+   the batch only when the program does not catch it.
 
 | Exercise (as the page names it) | Curve                       | Order n | Budget |
 | ------------------------------- | --------------------------- | ------- | ------ |
@@ -100,7 +102,8 @@ a success rate that is explained as finding k, a quick reference that says the
 answer is a number, and links with the old names.
 
 `e2e/student-challenge.spec.ts` runs real Python in a browser: the worked
-programs, the refusals, an endless loop, the share link and the phone width.
+programs, the refusals, each rule that stops a batch, exceptions that a program
+catches itself, an endless loop, the share link and the phone width.
 
 `npm run test:student-mutations` applies 32 mutations to the game, the panel,
 the worked programs and the kit. Each must be caught by its named owning

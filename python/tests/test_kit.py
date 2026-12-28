@@ -177,6 +177,12 @@ class RuleTests(unittest.TestCase):
             with self.subTest(call), self.assertRaisesRegex(Exception, text):
                 run_game.play(caught, "starved", game_with("starved", 77))
 
+    def test_an_exception_of_the_program_ends_the_game_only_when_it_is_not_caught(self):
+        source = "def recover(oracle) -> int:\n    try:\n        return {{}}['k']\n    except {}:\n        return 77\n"
+        self.assertTrue(run_game.play(program(source.format("KeyError")), "small", game_with("small", 77)))
+        with self.assertRaises(KeyError):
+            run_game.play(program(source.format("ValueError")), "small", game_with("small", 77))
+
     def test_answers_are_judged_as_the_page_sends_them(self):
         for answer, text in (("'77'", "Return k"), ("True", "Return k"), ("0", "Return k"), ("2**60", "too large to send"), ("None", "End it with return k")):
             with self.subTest(answer), self.assertRaisesRegex(Exception, text):

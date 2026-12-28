@@ -170,6 +170,74 @@ test.describe('student Challenge', () => {
     }
   });
 
+  test('each listed rule stops the batch even when caught; an exception that the program catches does not', async ({
+    page,
+  }) => {
+    await boot(page, 'dark');
+    const state = page.locator('#student-state');
+    /** Every program catches its error. So only the game itself can stop the batch. */
+    const caught = (call: string): string =>
+      `def recover(oracle) -> int:\n    G = oracle.info(None)['G']\n    try:\n        ${call}\n    except Exception:\n        pass\n    return 1\n`;
+    const proofs: Record<string, [string, string]> = {
+      'an addition past the budget': [
+        caught("while True: oracle.add({'a': G, 'b': G})"),
+        'This game allows at most 64 additions.',
+      ],
+      'a label that this game did not give you': [
+        caught("oracle.add({'a': G, 'b': 'x'})"),
+        'Pass labels this game has given you.',
+      ],
+      'an answer outside 1 to order − 1': [
+        caught('return 64621'),
+        'Return k as an integer from 1 to 64620.',
+      ],
+      'more than 1,024 calls in one game': [
+        caught('while True: oracle.info(None)'),
+        'invalid oracle request',
+      ],
+      'a game that takes more than 4 seconds': [
+        caught('while True: pass'),
+        'exceeded its 4000 ms time limit',
+      ],
+    };
+    /** The rules that a text lists as fatal even when the program catches the error. */
+    const fatal = (text: string): string[] =>
+      /even when (?:your|the) program catches (?:it|the error): ([^.]*)\./
+        .exec(text.replace(/\s+/g, ' '))?.[1]
+        .split(/, (?:or )?/) ?? [];
+    const rules = await page.locator('#challenge').innerText();
+    expect(fatal(rules)).toEqual(Object.keys(proofs));
+    for (const file of ['docs/attack-challenge.md', 'README.md']) {
+      const listed = fatal(kitFile(`../${file}`));
+      expect(listed, file).toHaveLength(Object.keys(proofs).length);
+      expect(listed.join(), file).not.toContain('exception');
+    }
+    await select(page, 'dlog-starved');
+    for (const [rule, [code, words]] of Object.entries(proofs)) {
+      await page.locator('#student-code').fill(code);
+      await page.locator('#student-run').click();
+      await expect(state, rule).toHaveAttribute('data-state', 'error', FIRST_RUN);
+      await expect(state, rule).toContainText(words);
+      await expect(page.locator('#student-completed'), rule).toHaveText('0');
+    }
+
+    // Baby-step giant-step may look up a label with try and except KeyError.
+    expect(rules).toContain('stops the batch only when your program does not catch it');
+    const lookup = kitFile('solutions/baby_giant.py').replace(
+      '    while R not in baby:\n',
+      '    while True:\n        try:\n            return i * m - baby[R]\n        except KeyError:\n            pass\n',
+    );
+    expect(lookup).toContain('except KeyError');
+    await select(page, 'dlog-medium');
+    await page.locator('#student-code').fill(lookup);
+    expect(await runBatch(page, 10)).toBe(10);
+    await expect(page.locator('#student-errors')).toHaveText('0');
+    await page.locator('#student-code').fill('def recover(oracle) -> int:\n    return {}["k"]\n');
+    await page.locator('#student-run').click();
+    await expect(state).toHaveAttribute('data-state', 'error', FIRST_RUN);
+    await expect(state).toContainText("Line 2: KeyError: 'k'");
+  });
+
   for (const width of [1280, NARROW.width]) {
     test(`exercise names and worked programs fit without cuts or wraps at ${width}px`, async ({
       page,

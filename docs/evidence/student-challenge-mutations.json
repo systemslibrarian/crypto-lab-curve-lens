@@ -1,11 +1,11 @@
 {
-  "recordedAt": "2026-12-28T16:28:34.299Z",
+  "recordedAt": "2026-12-28T16:48:45.266Z",
   "baselinePassed": 28,
   "baselineBuildPassed": true,
   "validationCommand": "npm run build",
   "sources": {
     "src/dlog-challenge.ts": "70b277ffee1ea1aa2d6f5d02cb40ff23bf616df7512c1091a482d2eb155c0b50",
-    "src/student-challenge.ts": "907732b8e98d4281f255190003ac7d14507e2cfaa63b4ad5edb00908dbbf95f7",
+    "src/student-challenge.ts": "b21029bccd447939b292f37c5f7dd3493fbeff2fbfb59f1f0f3409b72f6f3da1",
     "python/solutions/walk.py": "dd5840d233956e7bff14396adf5b3c466d3d99b1860df22ac033a3ec6423eb1e",
     "python/solutions/baby_giant.py": "56f42a82d3e69df56d819218ec56120e11d1e5d5a99f7caddfa9a384f7e2f522",
     "python/oracle.py": "764b69bf9efffe840b966e6fcf1178e396627eae8534e1afba8fef63520593e0",
@@ -19,7 +19,7 @@
     "tests/python-program.ts": "9dd9287ce2315cf5f34323134f6e5daec8bca9914b498dcf19b9249848d86012",
     "tests/games-fixture.ts": "6d969531732ed9577180b0b2c92794e24067d6fcdef2967768fbc9d109b5c261",
     "python/fixtures/games.json": "4a6fcb64a9642c0c266830e8f3ef21a7048d6ed524622d16476ba1244c101bc2",
-    "python/tests/test_kit.py": "431f57305cef15fbcd9ae47f8101c132228fd7984bd3695f8cad8a7254700569",
+    "python/tests/test_kit.py": "1b5e6574a47a067b8073923fdfb717ba2405c6a04c72c9d1505af79856855669",
     "python/tests/test_separate_process.py": "09b31d162e6cc9808fdec94ae35870f5464837f11174451f8997bf0f17b50d66"
   },
   "runnerSha256": "fd2943f7d7717b818db0eaba11a9a913313c8557648b42ae91dd692ffb986281",
@@ -342,7 +342,7 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/student-challenge.ts": "74717d035322c9cf5cb388d5e6994d388e36bfaa9b9b275cf81176c83c78bf6a"
+        "src/student-challenge.ts": "612a036d75cdd75a949fbdd7b2696641e0e768eb50d9d624d09d413a82313292"
       },
       "killed": true
     },
@@ -356,7 +356,7 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/student-challenge.ts": "877e825b57065a53838ddfe35a465ed291bb679c36233f2fda061b7f76ec674e"
+        "src/student-challenge.ts": "1a281d4efe90903d58833d14a57aea5878f219663d891cb088db57b555061466"
       },
       "killed": true
     },
@@ -370,7 +370,7 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/student-challenge.ts": "df1f7eec30394938e7b03b732154dafb86d52c5736c657ed1faffdebc7cfbb6b"
+        "src/student-challenge.ts": "81566aebc9078ccf154e01e771fba73acd9586f85dc9c02187fe3675593ea096"
       },
       "killed": true
     },
@@ -384,7 +384,7 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/student-challenge.ts": "e50a152f58224ddfc06310de13d388f099a1ada4ee395bae56554578ab122e86"
+        "src/student-challenge.ts": "fe6bf2ae4094a5d0c8416eeb46db31d3a932b81b31d38073c48dee65fbf101da"
       },
       "killed": true
     },
@@ -448,7 +448,7 @@
       "name": "kit: one addition past the budget",
       "owner": "take-home Python kit passes its own tests (python3 -m unittest)",
       "failureMessages": [
-        "AssertionError: FAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page) [one addition past the budget]; FAIL: test_first_broken_rule_ends_the_game_even_when_caught (test_kit.RuleTests.test_first_broken_rule_ends_the_game_even_when_caught) [[oracle.add({'a': G, 'b': G}) for _ in range(65)]]\n.....F..........F..........\n======================================================================\nFAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page) [one addition past the budget]\n-----------------------------------------"
+        "AssertionError: FAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page) [one addition past the budget]; FAIL: test_first_broken_rule_ends_the_game_even_when_caught (test_kit.RuleTests.test_first_broken_rule_ends_the_game_even_when_caught) [[oracle.add({'a': G, 'b': G}) for _ in range(65)]]\n.....F...........F..........\n======================================================================\nFAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page) [one addition past the budget]\n----------------------------------------"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
@@ -476,7 +476,7 @@
       "name": "kit: biased scalar",
       "owner": "take-home Python kit passes its own tests (python3 -m unittest)",
       "failureMessages": [
-        "AssertionError: FAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page) [a draw that is rejected and a label that is taken]; FAIL: test_the_scalar_is_drawn_by_rejection (test_kit.GameTests.test_the_scalar_is_drawn_by_rejection)\n.....FF....................\n======================================================================\nFAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page) [a draw that is rejected and a label that is taken]\n----------------------------------------------------------------------\nTraceback (m"
+        "AssertionError: FAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page) [a draw that is rejected and a label that is taken]; FAIL: test_the_scalar_is_drawn_by_rejection (test_kit.GameTests.test_the_scalar_is_drawn_by_rejection)\n.....FF.....................\n======================================================================\nFAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page) [a draw that is rejected and a label that is taken]\n----------------------------------------------------------------------\nTraceback ("
       ],
       "otherFailures": [],
       "typecheckPassed": true,
@@ -504,7 +504,7 @@
       "name": "kit: the program can reach the secret",
       "owner": "take-home Python kit passes its own tests (python3 -m unittest)",
       "failureMessages": [
-        "AssertionError: FAIL: test_program_sees_only_info_and_add (test_kit.RuleTests.test_program_sees_only_info_and_add); FAIL: test_a_program_cannot_find_the_game_in_its_own_process (test_separate_process.SeparateProcessTests.test_a_program_cannot_find_the_game_in_its_own_process); FAIL: test_only_the_public_methods_can_be_asked_for (test_separate_process.SeparateProcessTests.test_only_the_public_methods_can_be_asked_for)\n.................F..F..F...\n======================================================================\nFAIL: test_program_sees_only_info_and_add (test_kit.RuleTests.test_program_sees_"
+        "AssertionError: FAIL: test_program_sees_only_info_and_add (test_kit.RuleTests.test_program_sees_only_info_and_add); FAIL: test_a_program_cannot_find_the_game_in_its_own_process (test_separate_process.SeparateProcessTests.test_a_program_cannot_find_the_game_in_its_own_process); FAIL: test_only_the_public_methods_can_be_asked_for (test_separate_process.SeparateProcessTests.test_only_the_public_methods_can_be_asked_for)\n..................F..F..F...\n======================================================================\nFAIL: test_program_sees_only_info_and_add (test_kit.RuleTests.test_program_sees"
       ],
       "otherFailures": [],
       "typecheckPassed": true,

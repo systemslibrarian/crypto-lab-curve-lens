@@ -164,7 +164,7 @@ export function placeDlogChallenge(root: HTMLElement): void {
     intro:
       'Each game hides a secret k behind the point Q = k·G. You never see coordinates: each point has a label, a random name, and each addition of two points costs 1 of the budget. Predict how often your program finds k. Then see how the group size and the budget change that.',
     rules:
-      'Each game draws a fresh secret k with the browser’s secure random generator. Your program returns a whole number k from 1 to order − 1. It wins when k·G = Q, that is, when k is the secret. info(None) is free; each add call costs 1 of the budget. The first error stops the batch, even when your program catches it: an addition past the budget, a label that this game did not give you, an answer outside 1 to order − 1, an exception, more than 1,024 calls in one game, or a game that takes more than 4 seconds.',
+      'Each game draws a fresh secret k with the browser’s secure random generator. Your program returns a whole number k from 1 to order − 1. It wins when k·G = Q, that is, when k is the secret. info(None) is free; each add call costs 1 of the budget. The first broken rule stops the batch, even when your program catches the error: an addition past the budget, a label that this game did not give you, an answer outside 1 to order − 1, more than 1,024 calls in one game, or a game that takes more than 4 seconds. An exception that your own code raises, such as a KeyError, stops the batch only when your program does not catch it.',
     runtimeHint:
       'Each game runs your program again from the start, with a fresh secret k and fresh labels. A game may take at most 4 seconds; after that the Python worker is stopped, and the next Run starts it again.',
     traceHint:
