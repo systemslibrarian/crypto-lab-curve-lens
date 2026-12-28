@@ -1,9 +1,11 @@
 /**
- * Discrete-log challenge for the student Attack Challenge (GAME-SEARCH).
+ * Discrete-log game for the student Challenge (GAME-SEARCH).
  *
  * Each game draws a secret k and publishes Q = k·G on a small prime-order
  * curve. The program never sees coordinates: every point is an opaque random
- * label, and the only operation is add({ a, b }), counted against a budget.
+ * label, and the only operation is add({"a": label, "b": label}), counted against
+ * a budget. The error messages use the words of the Python program on the page.
+ * python/oracle.py is the same game for the kit; python/fixtures/games.json ties the two.
  * This is the generic group model (Shoup 1997), where the square-root cost of
  * baby-step giant-step is also a lower bound.
  *
@@ -144,7 +146,7 @@ export async function createDlogChallenge(
     oracles: Object.freeze({
       info: async (arg: unknown) => {
         checkOpen();
-        if (arg !== null) return fail(new TypeError('Call info(null).'));
+        if (arg !== null) return fail(new TypeError('Call info(None).'));
         return { order: group.order, budget: group.budget, G, Q };
       },
       add: async (arg: unknown) => {
@@ -152,7 +154,7 @@ export async function createDlogChallenge(
         let sum: Point;
         try {
           if (typeof arg !== 'object' || arg === null || Array.isArray(arg)) {
-            throw new TypeError('add expects { a, b }.');
+            throw new TypeError('add expects {"a": label, "b": label}.');
           }
           const r = arg as Record<string, unknown>;
           const a = known(r.a);

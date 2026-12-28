@@ -1,27 +1,38 @@
 {
-  "recordedAt": "2026-12-23T14:54:26.356Z",
-  "baselinePassed": 17,
+  "recordedAt": "2026-12-28T16:28:34.299Z",
+  "baselinePassed": 28,
   "baselineBuildPassed": true,
   "validationCommand": "npm run build",
   "sources": {
-    "src/dlog-challenge.ts": "e0d67c4b917752ec8261e283b5198739235517ac0607f4e2d49cd29a7d2b48f6",
-    "src/student-challenge.ts": "9e45444fc958d48721c40bb3840a8aa3338bf7dda5ed8a989afefac6e2f22679"
+    "src/dlog-challenge.ts": "70b277ffee1ea1aa2d6f5d02cb40ff23bf616df7512c1091a482d2eb155c0b50",
+    "src/student-challenge.ts": "907732b8e98d4281f255190003ac7d14507e2cfaa63b4ad5edb00908dbbf95f7",
+    "python/solutions/walk.py": "dd5840d233956e7bff14396adf5b3c466d3d99b1860df22ac033a3ec6423eb1e",
+    "python/solutions/baby_giant.py": "56f42a82d3e69df56d819218ec56120e11d1e5d5a99f7caddfa9a384f7e2f522",
+    "python/oracle.py": "764b69bf9efffe840b966e6fcf1178e396627eae8534e1afba8fef63520593e0",
+    "python/run_game.py": "c49cd6cb58af36535cc3204910b64600e542240cb911e18bf100c08f9b7ea8f5"
   },
   "testsSha256": {
-    "src/dlog-challenge.test.ts": "318a55901c3a39747b8257ac68821fa29a6da72ae351c56a39cae6c6d21f42a2",
-    "src/student-challenge.test.ts": "fd138f5b4a30c08d848728918d8efa49569ac2114edb7be8b7390cb1765d9a2e"
+    "src/dlog-challenge.test.ts": "40e5404ab4a0a31ee1b510e005b0986f860df3b4be06d646370adb85552806c8",
+    "src/student-challenge.test.ts": "d9ce5cd3a404925c09d30590bba19ab1731c92adc99cd798f968705bed301364",
+    "tests/worked-programs.test.ts": "9c269e3e73078b99f82588b0e444d0f4a3ae534d34f74b8703b15e537779e793",
+    "tests/python-kit.test.ts": "423127f9409722beca4fb74535efa222c4f97ef115014fb75d581fe156e5736f",
+    "tests/python-program.ts": "9dd9287ce2315cf5f34323134f6e5daec8bca9914b498dcf19b9249848d86012",
+    "tests/games-fixture.ts": "6d969531732ed9577180b0b2c92794e24067d6fcdef2967768fbc9d109b5c261",
+    "python/fixtures/games.json": "4a6fcb64a9642c0c266830e8f3ef21a7048d6ed524622d16476ba1244c101bc2",
+    "python/tests/test_kit.py": "431f57305cef15fbcd9ae47f8101c132228fd7984bd3695f8cad8a7254700569",
+    "python/tests/test_separate_process.py": "09b31d162e6cc9808fdec94ae35870f5464837f11174451f8997bf0f17b50d66"
   },
-  "runnerSha256": "f55f8e0a8bb36e08e6abe0ad9bec12e52af20f423f8f3248e2ec4b1ff2154d18",
+  "runnerSha256": "fd2943f7d7717b818db0eaba11a9a913313c8557648b42ae91dd692ffb986281",
   "sharedRunner": {
-    "resolved": "git+https://github.com/systemslibrarian/crypto-lab-hidden-bit.git#3e8d83cefb86f63d8526b5fd3c25f6b37a2acde6",
-    "integrity": "sha512-w1iHeoynHD4Bjuyv01Vcgbtt3vgHykq8zE3jpe9Nfpyo1TNEHzctvEN3wl8muwrKHmoIIAz7GwNfJJpsvMW9gA=="
+    "resolved": "git+https://github.com/systemslibrarian/crypto-lab-hidden-bit.git#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+    "integrity": "sha512-5S1yDr3Xif6/Ps52uUXmHxkPPZN7HIDRRDOT/iXcAAL0mqEoVEHqjWgyUPlIXJ76ZjORxd5aqcA3pzFp/V/Ozg=="
   },
   "mutations": [
     {
       "name": "scorer checks (k + 1)·G",
       "owner": "discrete-log challenger publishes Q = k·G as a label and accepts exactly k",
       "failureMessages": [
-        "AssertionError: expected false to be true // Object.is equality\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:72:41\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected false to be true // Object.is equality\n    at ./src/dlog-challenge.test.ts:63:41\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "discrete-log challenger gives different points different labels, and draws again when a label is taken",
@@ -29,12 +40,13 @@
         "worked programs brute force finds every k in the 599-point group, including the largest",
         "worked programs brute force covers exactly k ≤ 601 in the 64,621-point group",
         "worked programs baby-step giant-step finds every k in the 64,621-point group",
-        "worked programs with 64 additions it covers exactly k ≤ 736"
+        "worked programs with 64 additions it covers exactly k ≤ 736",
+        "worked programs the starter runs in every exercise and finds only k = 1 and k = 2"
       ],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "b612373e012712e2a45aef202ef65f301e842f0b9d303933e755815013851b2d"
+        "src/dlog-challenge.ts": "d241e2bd4db034e260c9188570e6da91822fcf0071e33cf2551cbea8e8c5cb03"
       },
       "killed": true
     },
@@ -42,7 +54,7 @@
       "name": "Q is not k·G",
       "owner": "discrete-log challenger publishes Q = k·G as a label and accepts exactly k",
       "failureMessages": [
-        "AssertionError: expected false to be true // Object.is equality\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:72:41\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected false to be true // Object.is equality\n    at ./src/dlog-challenge.test.ts:63:41\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "discrete-log challenger gives different points different labels, and draws again when a label is taken",
@@ -51,12 +63,14 @@
         "worked programs brute force finds every k in the 599-point group, including the largest",
         "worked programs brute force covers exactly k ≤ 601 in the 64,621-point group",
         "worked programs baby-step giant-step finds every k in the 64,621-point group",
-        "worked programs with 64 additions it covers exactly k ≤ 736"
+        "worked programs with 64 additions it covers exactly k ≤ 736",
+        "worked programs need at most as many additions as the page says",
+        "worked programs the starter runs in every exercise and finds only k = 1 and k = 2"
       ],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "062405232e995b3c61026d4e5af173e7a8c6d7e6464c7fa9db0c1a75038011ec"
+        "src/dlog-challenge.ts": "60543900f7350e06d72598f396436ccea97bd06e1fc208b7952fffe070448314"
       },
       "killed": true
     },
@@ -64,13 +78,13 @@
       "name": "biased scalar",
       "owner": "discrete-log challenger samples k uniformly in [1, n − 1] by rejection",
       "failureMessages": [
-        "AssertionError: expected 334 to be 6 // Object.is equality\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:60:41\n    at file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:1"
+        "AssertionError: expected 334 to be 6 // Object.is equality\n    at ./src/dlog-challenge.test.ts:51:41\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:10)\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3381:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file://./node_modules/vitest/dist/"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "7fd476917d0eda71f8ad94d2ee465e52df63287c7d454d4034aad2c5fa738e33"
+        "src/dlog-challenge.ts": "820a2f446362da6d00e2cd88e4bfc0f11942adb8cc8cbd8b1db067c09cc6405f"
       },
       "killed": true
     },
@@ -78,18 +92,20 @@
       "name": "labels not reused for equal points",
       "owner": "discrete-log challenger adds through labels: equal points get equal labels, and G + G + … reaches Q at k",
       "failureMessages": [
-        "AssertionError: expected 'e79cca8efa471d17' to be '70710a2ebd22e0b2' // Object.is equality\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:131:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 'e79cca8efa471d17' to be '70710a2ebd22e0b2' // Object.is equality\n    at ./src/dlog-challenge.test.ts:122:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "worked programs brute force finds every k in the 599-point group, including the largest",
         "worked programs brute force covers exactly k ≤ 601 in the 64,621-point group",
         "worked programs baby-step giant-step finds every k in the 64,621-point group",
-        "worked programs with 64 additions it covers exactly k ≤ 736"
+        "worked programs with 64 additions it covers exactly k ≤ 736",
+        "worked programs need at most as many additions as the page says",
+        "worked programs the starter runs in every exercise and finds only k = 1 and k = 2"
       ],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "d96c98cf0afed7761411af13eb2dab247e09dbe3991ce16be58b1634a5d35db1"
+        "src/dlog-challenge.ts": "0957881661fa34e6bd623be626c78350d5c1e0e265e84fddd0f5da209d5537f4"
       },
       "killed": true
     },
@@ -97,13 +113,13 @@
       "name": "one addition past the budget",
       "owner": "discrete-log challenger enforces the addition budget, and the failure is fatal",
       "failureMessages": [
-        "Error: promise resolved \"'f46d648cb7b6d5c0'\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-curve-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-curve-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:141:51\n    at process.processTicksAndRejections (node:internal/pr"
+        "Error: promise resolved \"'f46d648cb7b6d5c0'\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file://./node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file://./node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file://./node_modules/chai/index.js:1696:22)\n    at ./src/dlog-challenge.test.ts:132:51\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "ada236134624318d79e8869208b7a00deb8b98607e4e0e9798b2544aeb13a9ff"
+        "src/dlog-challenge.ts": "c3ebb2a0326e6b2cfb229cb7a99eb1fe93a5862e6a1b968ba926797db62b7c5a"
       },
       "killed": true
     },
@@ -111,17 +127,18 @@
       "name": "control budget raised",
       "owner": "worked programs with 64 additions it covers exactly k ≤ 736",
       "failureMessages": [
-        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:239:65\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected true to be false // Object.is equality\n    at ./tests/worked-programs.test.ts:48:52\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "discrete-log challenger publishes the order and the budget of every exercise",
         "discrete-log challenger enforces the addition budget, and the failure is fatal",
-        "game outcome reports a win and a loss with their own title, detail, transcript and record"
+        "game outcome reports a win and a loss with their own title, detail, transcript and record",
+        "worked programs need at most as many additions as the page says"
       ],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "7ed45cc67f54949209c9e8446e50e9b3b1a6b1a0e9f7abeab657e771d929a8f1"
+        "src/dlog-challenge.ts": "e2712769793a5e069d8c1a75f175e358bc334541a69c31f4956b33bd9906ef47"
       },
       "killed": true
     },
@@ -129,7 +146,7 @@
       "name": "published budget differs",
       "owner": "discrete-log challenger publishes Q = k·G as a label and accepts exactly k",
       "failureMessages": [
-        "AssertionError: expected [ 599, 1000 ] to deeply equal [ 599, 600 ]\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:69:29\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected [ 599, 1000 ] to deeply equal [ 599, 600 ]\n    at ./src/dlog-challenge.test.ts:60:29\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "discrete-log challenger publishes the order and the budget of every exercise",
@@ -138,7 +155,7 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "2d6898d3233672284d918eccc2db66d3bbf5cacd58f6d92cef5a239ec14a10e2"
+        "src/dlog-challenge.ts": "1ce83a8598695bd979df2f28e763f515b515f3b0f712c1c47472442aa770e1fb"
       },
       "killed": true
     },
@@ -146,7 +163,7 @@
       "name": "forgotten sticky failure",
       "owner": "discrete-log challenger enforces the addition budget, and the failure is fatal",
       "failureMessages": [
-        "Error: promise resolved \"{ order: 64621, budget: 64, …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-curve-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-curve-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:144:42\n    at process.processTicksAndRejections ("
+        "Error: promise resolved \"{ order: 64621, budget: 64, …(2) }\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file://./node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file://./node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file://./node_modules/chai/index.js:1696:22)\n    at ./src/dlog-challenge.test.ts:135:42\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "discrete-log challenger rejects a result while a query is outstanding, and closes after finish"
@@ -154,7 +171,7 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "72dcf1bff897c57dc145ac5b78279c5b36d33f7673e8df33de3a36e545556863"
+        "src/dlog-challenge.ts": "7fe7ddbe3852b229dbec7fde07e17a296b53c2544ab9d7d74ead0cad825a7d44"
       },
       "killed": true
     },
@@ -162,13 +179,13 @@
       "name": "answer n accepted",
       "owner": "discrete-log challenger refuses unknown labels and malformed calls with exact messages",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-curve-lens/node_modules/chai/index.js:1737:25)\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:169:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///hom"
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file://./node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file://./node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file://./node_modules/chai/index.js:1737:25)\n    at ./src/dlog-challenge.test.ts:160:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "f078d2ddf50868455564a007b1a54e6314b62c5de645985a6e5097bf80a75009"
+        "src/dlog-challenge.ts": "2ec964dda810c34f033ce7142a95832414b8e5cd203f6dd562ab084e7e9f1d64"
       },
       "killed": true
     },
@@ -176,13 +193,13 @@
       "name": "scored with a query outstanding",
       "owner": "discrete-log challenger rejects a result while a query is outstanding, and closes after finish",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-curve-lens/node_modules/chai/index.js:1737:25)\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:177:34\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///hom"
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file://./node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file://./node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file://./node_modules/chai/index.js:1737:25)\n    at ./src/dlog-challenge.test.ts:168:34\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "6c7da65b5d6290b95cf3a0711e5edcf5ec6faba3aabbcefc2d2b611a6e73837d"
+        "src/dlog-challenge.ts": "16e8e2f228933e4ec17dc94d6fddc1f9affacb7dede52b7db6d6d7a2f0cd1536"
       },
       "killed": true
     },
@@ -190,13 +207,13 @@
       "name": "game stays open after finish",
       "owner": "discrete-log challenger rejects a result while a query is outstanding, and closes after finish",
       "failureMessages": [
-        "Error: promise resolved \"{ order: 599, budget: 600, …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-curve-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-curve-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:181:40\n    at process.processTicksAndRejections (n"
+        "Error: promise resolved \"{ order: 599, budget: 600, …(2) }\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file://./node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file://./node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file://./node_modules/chai/index.js:1696:22)\n    at ./src/dlog-challenge.test.ts:172:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": ["game outcome closes the game when the page disposes of it"],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "d3bfb73894f9cec38a6036529409a6b99ecf4ce8378d5a53762c256ca455c214"
+        "src/dlog-challenge.ts": "08fef5f8adb36e9874c0f3181ac49251e96f7e9b40b2e3cfce7f6a6746f36e9d"
       },
       "killed": true
     },
@@ -204,13 +221,13 @@
       "name": "k and labels from Math.random",
       "owner": "discrete-log challenger draws k and the labels from crypto.getRandomValues, fresh in every game",
       "failureMessages": [
-        "AssertionError: expected 0 to be greater than or equal to 24\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:106:37\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 0 to be greater than or equal to 24\n    at ./src/dlog-challenge.test.ts:97:37\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "4966e2eccb60093f35151fbb631a1d7ec7ee1d18b954c45960fd18fed0810cb9"
+        "src/dlog-challenge.ts": "ab249caa346a151b99d8ff31b21e3ae22704af459a5035604c32e1b5817fb4ab"
       },
       "killed": true
     },
@@ -218,13 +235,13 @@
       "name": "taken label reused for another point",
       "owner": "discrete-log challenger gives different points different labels, and draws again when a label is taken",
       "failureMessages": [
-        "AssertionError: expected 'aaaaaaaaaaaaaaaa' to be 'bbbbbbbbbbbbbbbb' // Object.is equality\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:122:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 'aaaaaaaaaaaaaaaa' to be 'bbbbbbbbbbbbbbbb' // Object.is equality\n    at ./src/dlog-challenge.test.ts:113:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "f225f9af8ccc08654d95a2cd31c7377987d0622ba62ab29887d42e54613d68c4"
+        "src/dlog-challenge.ts": "50fe5b234bbc3953eeab2d13b57f6601cf6f344b3ec0c696f3b00063cca0d6fd"
       },
       "killed": true
     },
@@ -232,15 +249,16 @@
       "name": "medium budget raised",
       "owner": "discrete-log challenger publishes the order and the budget of every exercise",
       "failureMessages": [
-        "AssertionError: medium: expected [ 64621, 6000 ] to deeply equal [ 64621, 600 ]\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:86:37\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: medium: expected [ 64621, 6000 ] to deeply equal [ 64621, 600 ]\n    at ./src/dlog-challenge.test.ts:77:37\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
-        "worked programs brute force covers exactly k ≤ 601 in the 64,621-point group"
+        "worked programs brute force covers exactly k ≤ 601 in the 64,621-point group",
+        "worked programs need at most as many additions as the page says"
       ],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "df071aae7dfe95023fad8a41c07231c7d67684ba43142da94b65426d61fff729"
+        "src/dlog-challenge.ts": "aff4b13c3b9c8b959252e33287ff3eb13f20f10503b3ca06a67e422c9fd21f6a"
       },
       "killed": true
     },
@@ -248,13 +266,13 @@
       "name": "answer 0 accepted",
       "owner": "discrete-log challenger refuses unknown labels and malformed calls with exact messages",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-curve-lens/node_modules/chai/index.js:1737:25)\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:169:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///hom"
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file://./node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file://./node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file://./node_modules/chai/index.js:1737:25)\n    at ./src/dlog-challenge.test.ts:160:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "37da1024390db944e582a090c16a5db7227aea1dbe17003b379069f93c658ff8"
+        "src/dlog-challenge.ts": "6b2b83210a0d304bba6beec2e75258b948f6da7d1ebe7259c8cb7e3b5303dca5"
       },
       "killed": true
     },
@@ -262,13 +280,13 @@
       "name": "fractional answer accepted",
       "owner": "discrete-log challenger refuses unknown labels and malformed calls with exact messages",
       "failureMessages": [
-        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/user/crypto-lab-curve-lens/node_modules/chai/index.js:1737:25)\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:169:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///hom"
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file://./node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file://./node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file://./node_modules/chai/index.js:1737:25)\n    at ./src/dlog-challenge.test.ts:160:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "4dd4b8730d09e77a66f2beaf2e375fac29f4a2b196777f64e0e3d785f984d302"
+        "src/dlog-challenge.ts": "638eac0bebfb66a904c05b17a18dbe46ea26fc7c330ace1068f25d63fd473cf6"
       },
       "killed": true
     },
@@ -276,13 +294,13 @@
       "name": "dispose leaves the game open",
       "owner": "game outcome closes the game when the page disposes of it",
       "failureMessages": [
-        "Error: promise resolved \"{ order: 599, budget: 600, …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/user/crypto-lab-curve-lens/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/user/crypto-lab-curve-lens/node_modules/chai/index.js:1696:22)\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:189:42\n    at process.processTicksAndRejections (n"
+        "Error: promise resolved \"{ order: 599, budget: 600, …(2) }\" instead of rejecting\n    at Assertion.__VITEST_REJECTS__ (file://./node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at Assertion.propertyGetter (file://./node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file://./node_modules/chai/index.js:1696:22)\n    at ./src/dlog-challenge.test.ts:180:42\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "f897c0d6fbc328ab057cd7ab84ddc76ddf9e8623b5c065720d1ba52839c9b1f3"
+        "src/dlog-challenge.ts": "ecfd89f24d25089c19a1d99f0356167413e7f432ccb07f4edd7e2535bcaf4872"
       },
       "killed": true
     },
@@ -290,13 +308,13 @@
       "name": "additions not counted in the record",
       "owner": "game outcome reports a win and a loss with their own title, detail, transcript and record",
       "failureMessages": [
-        "AssertionError: expected { construction: 'small', …(4) } to deeply equal { construction: 'small', …(4) }\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:207:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected { construction: 'small', …(4) } to deeply equal { construction: 'small', …(4) }\n    at ./src/dlog-challenge.test.ts:198:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
-      "otherFailures": [],
+      "otherFailures": ["worked programs need at most as many additions as the page says"],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "f93ffd654862fd8f69bb10449423327f6a90f0ecbf8886ff725a8fae7e1156cb"
+        "src/dlog-challenge.ts": "4a6e532ce217dd17c682cc6e1521039dd5605b66b16e969bf6362296268701c1"
       },
       "killed": true
     },
@@ -304,32 +322,200 @@
       "name": "loss reported with the win title",
       "owner": "game outcome reports a win and a loss with their own title, detail, transcript and record",
       "failureMessages": [
-        "AssertionError: expected 'Discrete log recovered: k·G = Q' to be 'Not the discrete log' // Object.is equality\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/dlog-challenge.test.ts:216:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/user/crypto-lab-curve-lens/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 'Discrete log recovered: k·G = Q' to be 'Not the discrete log' // Object.is equality\n    at ./src/dlog-challenge.test.ts:207:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/dlog-challenge.ts": "ef55ed7699f6020ea4fe5d5c8e75fb7998861355eca4f19526e309b3f8737a98"
+        "src/dlog-challenge.ts": "084f5e4b499f690e0334e3122b7886a5422b6c09f92b7273108960dbc11a19d2"
       },
       "killed": true
     },
     {
-      "name": "shared forgery explanation shown",
+      "name": "shared recovery explanation shown",
       "owner": "student challenge panel explains the success rate as finding k, also after a change of exercise",
       "failureMessages": [
-        "AssertionError: expected 'Forgery success is wins / completed g…' to be 'Success rate is wins / completed game…' // Object.is equality\n    at /tmp/curve-lens-challenge-mutations-pOkrGy/src/student-challenge.test.ts:13:20\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+        "AssertionError: expected 'Recovery success is wins / completed …' to be 'Success rate is wins / completed game…' // Object.is equality\n    at ./src/student-challenge.test.ts:22:20\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "mutatedSha256": {
-        "src/student-challenge.ts": "f9484b9f04d3b72b3e5d159e3adea8a1c1372d6161e50c7c54a0cd4b8378332b"
+        "src/student-challenge.ts": "74717d035322c9cf5cb388d5e6994d388e36bfaa9b9b275cf81176c83c78bf6a"
+      },
+      "killed": true
+    },
+    {
+      "name": "shared quick reference shown",
+      "owner": "student challenge panel says in the quick reference that this game returns a number",
+      "failureMessages": [
+        "AssertionError: expected [] to have a length of 1 but got +0\n    at Proxy.<anonymous> (file://./node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1864:20)\n    at Proxy.<anonymous> (file://./node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file://./node_modules/chai/index.js:1737:25)\n    at ./src/student-challenge.test.ts:50:63\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promis"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/student-challenge.ts": "877e825b57065a53838ddfe35a465ed291bb679c36233f2fda061b7f76ec674e"
+      },
+      "killed": true
+    },
+    {
+      "name": "an old link name forgotten",
+      "owner": "student challenge panel opens the Challenge from links with its old names, and keeps the page state",
+      "failureMessages": [
+        "AssertionError: #student-adversary: expected '?k=7&mode=small#student-adversary' to be '?k=7&mode=small#challenge' // Object.is equality\n    at ./src/student-challenge.test.ts:62:52\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:10)\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3381:20\n    at ne"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/student-challenge.ts": "df1f7eec30394938e7b03b732154dafb86d52c5736c657ed1faffdebc7cfbb6b"
+      },
+      "killed": true
+    },
+    {
+      "name": "wrong worked program shown",
+      "owner": "take-home Python kit has the starter and the worked programs that the page shows for each exercise",
+      "failureMessages": [
+        "AssertionError: expected [ [ 'dlog-small', …(1) ], …(2) ] to deeply equal [ [ 'dlog-small', …(1) ], …(2) ]\n    at ./tests/python-kit.test.ts:27:79\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:10)\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3381:20\n    at new Promise (<anonymous>)\n    at runW"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "src/student-challenge.ts": "e50a152f58224ddfc06310de13d388f099a1ada4ee395bae56554578ab122e86"
+      },
+      "killed": true
+    },
+    {
+      "name": "walk stops one addition early",
+      "owner": "worked programs brute force covers exactly k ≤ 601 in the 64,621-point group",
+      "failureMessages": [
+        "AssertionError: expected false to be true // Object.is equality\n    at ./tests/worked-programs.test.ts:39:45\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": ["worked programs need at most as many additions as the page says"],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "python/solutions/walk.py": "fa7aeba10458a7aad006953f57025276b03c0c8deb3be949d989a9eb4155e191"
+      },
+      "killed": true
+    },
+    {
+      "name": "giant steps stop one addition early",
+      "owner": "worked programs with 64 additions it covers exactly k ≤ 736",
+      "failureMessages": [
+        "AssertionError: expected false to be true // Object.is equality\n    at ./tests/worked-programs.test.ts:47:52\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": ["worked programs need at most as many additions as the page says"],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "python/solutions/baby_giant.py": "d2792e4645902bd4271739d081ee7e7950c7aa585d7611bfe985620798f3bb66"
+      },
+      "killed": true
+    },
+    {
+      "name": "giant steps computed with + j",
+      "owner": "worked programs baby-step giant-step finds every k in the 64,621-point group",
+      "failureMessages": [
+        "AssertionError: k = 1: expected false to be true // Object.is equality\n    at ./tests/worked-programs.test.ts:44:63\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": ["worked programs need at most as many additions as the page says"],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "python/solutions/baby_giant.py": "9a21d30a72f28eda5a9afb9ba5848e89cacaf1b5b843836c06a5f29ec4701961"
+      },
+      "killed": true
+    },
+    {
+      "name": "kit: control budget differs",
+      "owner": "take-home Python kit names the three exercises as the page does, with the same curves and budgets",
+      "failureMessages": [
+        "AssertionError: expected { …(3) } to deeply equal { …(3) }\n    at ./tests/python-kit.test.ts:47:39\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:10)\n    at file://./node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3381:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file://./node_modules/vitest/dist/ch"
+      ],
+      "otherFailures": ["take-home Python kit passes its own tests (python3 -m unittest)"],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "python/oracle.py": "f53568158c1b46674bdb13667b49de36c6823703275bd623f4890bbaff4f3a19"
+      },
+      "killed": true
+    },
+    {
+      "name": "kit: one addition past the budget",
+      "owner": "take-home Python kit passes its own tests (python3 -m unittest)",
+      "failureMessages": [
+        "AssertionError: FAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page) [one addition past the budget]; FAIL: test_first_broken_rule_ends_the_game_even_when_caught (test_kit.RuleTests.test_first_broken_rule_ends_the_game_even_when_caught) [[oracle.add({'a': G, 'b': G}) for _ in range(65)]]\n.....F..........F..........\n======================================================================\nFAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page) [one addition past the budget]\n-----------------------------------------"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "python/oracle.py": "2e6073569a65d6967c0d2dc220d3b1ca7e1bb90dd68dd38f5cad93079ff7bfa4"
+      },
+      "killed": true
+    },
+    {
+      "name": "kit: scorer checks (k + 1)·G",
+      "owner": "take-home Python kit passes its own tests (python3 -m unittest)",
+      "failureMessages": [
+        "AssertionError: FAIL: test_a_whole_float_counts_and_other_answers_are_refused (test_kit.GameTests.test_a_whole_float_counts_and_other_answers_are_refused); FAIL: test_only_k_itself_wins (test_kit.GameTests.test_only_k_itself_wins); FAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page) [the point at infinity]; FAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page) [a draw that is rejected and a label that is taken]; FAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page)"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "python/oracle.py": "1caeaaf181d4d87273cb92c00fa99baa1a6b8bd7073790770cfb59c0dbd61cb3"
+      },
+      "killed": true
+    },
+    {
+      "name": "kit: biased scalar",
+      "owner": "take-home Python kit passes its own tests (python3 -m unittest)",
+      "failureMessages": [
+        "AssertionError: FAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page) [a draw that is rejected and a label that is taken]; FAIL: test_the_scalar_is_drawn_by_rejection (test_kit.GameTests.test_the_scalar_is_drawn_by_rejection)\n.....FF....................\n======================================================================\nFAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page) [a draw that is rejected and a label that is taken]\n----------------------------------------------------------------------\nTraceback (m"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "python/oracle.py": "fb593621e96c79f2b190529ae7716bc46438cf78a87111a75e5d3a6f8e1db1da"
+      },
+      "killed": true
+    },
+    {
+      "name": "kit: forgotten sticky failure",
+      "owner": "take-home Python kit passes its own tests (python3 -m unittest)",
+      "failureMessages": [
+        "AssertionError: FAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page) [one addition past the budget]; FAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page) [info refuses this argument (1)]; FAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page) [info refuses this argument (2)]; FAIL: test_replays_the_games_of_the_page (test_kit.GameTests.test_replays_the_games_of_the_page) [info refuses this argument (3)]; FAIL: test_replays_the_games_of_the_page (test_kit.GameTests.t"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "python/oracle.py": "350341b48f14935f81c15e78a070b63a84c6dab9d1f8cb1d8120f6187d7abd59"
+      },
+      "killed": true
+    },
+    {
+      "name": "kit: the program can reach the secret",
+      "owner": "take-home Python kit passes its own tests (python3 -m unittest)",
+      "failureMessages": [
+        "AssertionError: FAIL: test_program_sees_only_info_and_add (test_kit.RuleTests.test_program_sees_only_info_and_add); FAIL: test_a_program_cannot_find_the_game_in_its_own_process (test_separate_process.SeparateProcessTests.test_a_program_cannot_find_the_game_in_its_own_process); FAIL: test_only_the_public_methods_can_be_asked_for (test_separate_process.SeparateProcessTests.test_only_the_public_methods_can_be_asked_for)\n.................F..F..F...\n======================================================================\nFAIL: test_program_sees_only_info_and_add (test_kit.RuleTests.test_program_sees_"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "mutatedSha256": {
+        "python/run_game.py": "bec6605e27b33853d0ea1da62f6b37c9c6838cf71a2fa711e41fd8614b478751"
       },
       "killed": true
     }
   ],
-  "restoredPassed": 17,
+  "restoredPassed": 28,
   "restored": true,
   "allKilled": true
 }

@@ -8,7 +8,6 @@ import {
   type DlogMode,
   type DlogPlatform,
 } from './dlog-challenge';
-import { BRUTE_FORCE_ATTACK, BSGS_ATTACK } from './student-challenge';
 
 function seeded(seed: number): DlogPlatform {
   let a = seed >>> 0;
@@ -35,14 +34,6 @@ function withScalar(k: number, seed = 1): DlogPlatform {
       return rest.randomBytes(n);
     },
   };
-}
-
-const compile = (src: string) =>
-  new Function(`${src}\nreturn attack;`)() as (o: unknown) => Promise<number>;
-
-async function play(mode: DlogMode, src: string, platform: DlogPlatform): Promise<boolean> {
-  const game = await createDlogChallenge(mode, platform);
-  return (await game.finish(game.parseResult(await compile(src)(game.oracles)))).won;
 }
 
 describe('discrete-log challenger', () => {
@@ -151,12 +142,12 @@ describe('discrete-log challenger', () => {
         { a: 'deadbeefdeadbeef', b: 'deadbeefdeadbeef' },
         'Pass labels this game has given you.',
       ],
-      ['add', ['x', 'y'], 'add expects { a, b }.'],
-      ['add', null, 'add expects { a, b }.'],
-      ['add', 'deadbeefdeadbeef', 'add expects { a, b }.'],
+      ['add', ['x', 'y'], 'add expects {"a": label, "b": label}.'],
+      ['add', null, 'add expects {"a": label, "b": label}.'],
+      ['add', 'deadbeefdeadbeef', 'add expects {"a": label, "b": label}.'],
       ['add', { a: 'deadbeefdeadbeef' }, 'Pass labels this game has given you.'],
-      ['info', 1, 'Call info(null).'],
-      ['info', {}, 'Call info(null).'],
+      ['info', 1, 'Call info(None).'],
+      ['info', {}, 'Call info(None).'],
     ];
     for (const [oracle, arg, message] of cases) {
       const g = await createDlogChallenge('small', seeded(4));
@@ -164,7 +155,7 @@ describe('discrete-log challenger', () => {
         (g.oracles as Record<string, (x: unknown) => Promise<unknown>>)[oracle](arg),
       ).rejects.toThrow(message);
     }
-    for (const bad of [0, -1, 599, 600, 1.5, 2 ** 53, Infinity, NaN, '7', [7], null]) {
+    for (const bad of [0, -1, 599, 600, 1.5, 2 ** 53, Infinity, NaN, '7', [7], null, true]) {
       const g = await createDlogChallenge('small', seeded(5));
       expect(() => g.parseResult(bad)).toThrow('Return k as an integer from 1 to 598.');
     }
@@ -217,25 +208,5 @@ describe('game outcome', () => {
     expect(lost.detail).toBe('Your k·G is not Q. The secret was k = 77.');
     expect(lost.queries[0]?.input).toBe('0 of 64 additions used');
     expect(lost.record).toMatchObject({ construction: 'starved', additions: 0, k: 77 });
-  });
-});
-
-describe('worked programs', () => {
-  it('brute force finds every k in the 599-point group, including the largest', async () => {
-    for (const k of [1, 2, 300, 597, 598])
-      expect(await play('small', BRUTE_FORCE_ATTACK, withScalar(k))).toBe(true);
-  });
-  it('brute force covers exactly k ≤ 601 in the 64,621-point group', async () => {
-    expect(await play('medium', BRUTE_FORCE_ATTACK, withScalar(601))).toBe(true);
-    expect(await play('medium', BRUTE_FORCE_ATTACK, withScalar(602))).toBe(false);
-  });
-  it('baby-step giant-step finds every k in the 64,621-point group', async () => {
-    for (const k of [1, 255, 256, 12345, 64619, 64620]) {
-      expect(await play('medium', BSGS_ATTACK, withScalar(k)), `k = ${k}`).toBe(true);
-    }
-  });
-  it('with 64 additions it covers exactly k ≤ 736', async () => {
-    expect(await play('starved', BSGS_ATTACK, withScalar(736))).toBe(true);
-    expect(await play('starved', BSGS_ATTACK, withScalar(737))).toBe(false);
   });
 });

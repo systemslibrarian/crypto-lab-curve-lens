@@ -1,0 +1,2152 @@
+{
+  "games": [
+    {
+      "name": "the point at infinity",
+      "exercise": "small",
+      "draws": ["00000255", "640868a19b4dd4c5", "17c99b47ccea2ca1", "9aa68395637c3963"],
+      "secret": 598,
+      "steps": [
+        {
+          "call": "info",
+          "argument": null,
+          "reply": {
+            "order": 599,
+            "budget": 600,
+            "G": "640868a19b4dd4c5",
+            "Q": "17c99b47ccea2ca1"
+          }
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "17c99b47ccea2ca1",
+            "b": "640868a19b4dd4c5"
+          },
+          "reply": "9aa68395637c3963"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "9aa68395637c3963",
+            "b": "640868a19b4dd4c5"
+          },
+          "reply": "640868a19b4dd4c5"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "17c99b47ccea2ca1",
+            "b": "9aa68395637c3963"
+          },
+          "reply": "17c99b47ccea2ca1"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "9aa68395637c3963",
+            "b": "9aa68395637c3963"
+          },
+          "reply": "9aa68395637c3963"
+        },
+        {
+          "call": "answer",
+          "argument": 598,
+          "reply": {
+            "won": true,
+            "title": "Discrete log recovered: k·G = Q",
+            "detail": "You returned the secret k = 598.",
+            "additions": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "a draw that is rejected and a label that is taken",
+      "exercise": "small",
+      "draws": [
+        "ffffffff",
+        "00000003",
+        "aaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbb",
+        "42765e753c28ddd0",
+        "14c441393fc0bdd6"
+      ],
+      "secret": 4,
+      "steps": [
+        {
+          "call": "info",
+          "argument": null,
+          "reply": {
+            "order": 599,
+            "budget": 600,
+            "G": "aaaaaaaaaaaaaaaa",
+            "Q": "bbbbbbbbbbbbbbbb"
+          }
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "aaaaaaaaaaaaaaaa",
+            "b": "aaaaaaaaaaaaaaaa"
+          },
+          "reply": "42765e753c28ddd0"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "42765e753c28ddd0",
+            "b": "aaaaaaaaaaaaaaaa"
+          },
+          "reply": "14c441393fc0bdd6"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "14c441393fc0bdd6",
+            "b": "aaaaaaaaaaaaaaaa"
+          },
+          "reply": "bbbbbbbbbbbbbbbb"
+        },
+        {
+          "call": "answer",
+          "argument": 4,
+          "reply": {
+            "won": true,
+            "title": "Discrete log recovered: k·G = Q",
+            "detail": "You returned the secret k = 4.",
+            "additions": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "a wrong answer",
+      "exercise": "small",
+      "draws": ["0000004c", "bbe0cb8b30ac6216", "7508a3b55b0c6f66"],
+      "secret": 77,
+      "steps": [
+        {
+          "call": "answer",
+          "argument": 78,
+          "reply": {
+            "won": false,
+            "title": "Not the discrete log",
+            "detail": "Your k·G is not Q. The secret was k = 77.",
+            "additions": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "a random secret",
+      "exercise": "small",
+      "draws": [
+        "2ac834c5",
+        "0ed5eb41fb748c9f",
+        "4b8b743a09e337a1",
+        "dbafff4ece08d230",
+        "49de5c861726cddb",
+        "55bdaeb5ac92f224",
+        "b719e97ccf4d8d75",
+        "7dfd469a9fff8b5c",
+        "258d6990dca35e6e",
+        "499b0502f9e54886",
+        "f3d41cef84aa58e0",
+        "e02ecb09b113068d",
+        "c0663c0a91246255",
+        "30cd37ba7aee7c17",
+        "ddcb0c2856a13462",
+        "b6129b8a7725fa27",
+        "631a7b9fab431b6d",
+        "b3d991f6bac3a2d4",
+        "04dac71c944cd24e",
+        "0919638168db2355",
+        "b06b1db165188636",
+        "ce839b1d4cddaa42",
+        "832d3bf90f1baad9",
+        "8f4e16138832d04d",
+        "e2ea6b37ee244303",
+        "0a6e335838684d8d",
+        "004beefd0eaa5ebe",
+        "7a5b2243550ca6bf",
+        "a2494f78639cd7b0"
+      ],
+      "secret": 528,
+      "steps": [
+        {
+          "call": "info",
+          "argument": null,
+          "reply": {
+            "order": 599,
+            "budget": 600,
+            "G": "0ed5eb41fb748c9f",
+            "Q": "4b8b743a09e337a1"
+          }
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "0ed5eb41fb748c9f",
+            "b": "4b8b743a09e337a1"
+          },
+          "reply": "dbafff4ece08d230"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "dbafff4ece08d230",
+            "b": "0ed5eb41fb748c9f"
+          },
+          "reply": "49de5c861726cddb"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "49de5c861726cddb",
+            "b": "49de5c861726cddb"
+          },
+          "reply": "55bdaeb5ac92f224"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "49de5c861726cddb",
+            "b": "49de5c861726cddb"
+          },
+          "reply": "55bdaeb5ac92f224"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "49de5c861726cddb",
+            "b": "49de5c861726cddb"
+          },
+          "reply": "55bdaeb5ac92f224"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "55bdaeb5ac92f224",
+            "b": "55bdaeb5ac92f224"
+          },
+          "reply": "b719e97ccf4d8d75"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "49de5c861726cddb",
+            "b": "0ed5eb41fb748c9f"
+          },
+          "reply": "7dfd469a9fff8b5c"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "49de5c861726cddb",
+            "b": "b719e97ccf4d8d75"
+          },
+          "reply": "258d6990dca35e6e"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "b719e97ccf4d8d75",
+            "b": "0ed5eb41fb748c9f"
+          },
+          "reply": "499b0502f9e54886"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "55bdaeb5ac92f224",
+            "b": "7dfd469a9fff8b5c"
+          },
+          "reply": "f3d41cef84aa58e0"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "7dfd469a9fff8b5c",
+            "b": "55bdaeb5ac92f224"
+          },
+          "reply": "f3d41cef84aa58e0"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "7dfd469a9fff8b5c",
+            "b": "b719e97ccf4d8d75"
+          },
+          "reply": "e02ecb09b113068d"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "55bdaeb5ac92f224",
+            "b": "0ed5eb41fb748c9f"
+          },
+          "reply": "c0663c0a91246255"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "dbafff4ece08d230",
+            "b": "258d6990dca35e6e"
+          },
+          "reply": "30cd37ba7aee7c17"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "f3d41cef84aa58e0",
+            "b": "7dfd469a9fff8b5c"
+          },
+          "reply": "ddcb0c2856a13462"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "c0663c0a91246255",
+            "b": "0ed5eb41fb748c9f"
+          },
+          "reply": "b6129b8a7725fa27"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "258d6990dca35e6e",
+            "b": "55bdaeb5ac92f224"
+          },
+          "reply": "631a7b9fab431b6d"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "55bdaeb5ac92f224",
+            "b": "e02ecb09b113068d"
+          },
+          "reply": "b3d991f6bac3a2d4"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "7dfd469a9fff8b5c",
+            "b": "0ed5eb41fb748c9f"
+          },
+          "reply": "04dac71c944cd24e"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "b3d991f6bac3a2d4",
+            "b": "49de5c861726cddb"
+          },
+          "reply": "0919638168db2355"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "b3d991f6bac3a2d4",
+            "b": "b6129b8a7725fa27"
+          },
+          "reply": "b06b1db165188636"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "f3d41cef84aa58e0",
+            "b": "0919638168db2355"
+          },
+          "reply": "ce839b1d4cddaa42"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "499b0502f9e54886",
+            "b": "b719e97ccf4d8d75"
+          },
+          "reply": "0919638168db2355"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "55bdaeb5ac92f224",
+            "b": "ddcb0c2856a13462"
+          },
+          "reply": "832d3bf90f1baad9"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "55bdaeb5ac92f224",
+            "b": "49de5c861726cddb"
+          },
+          "reply": "8f4e16138832d04d"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "b719e97ccf4d8d75",
+            "b": "dbafff4ece08d230"
+          },
+          "reply": "e2ea6b37ee244303"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "ce839b1d4cddaa42",
+            "b": "49de5c861726cddb"
+          },
+          "reply": "0a6e335838684d8d"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "631a7b9fab431b6d",
+            "b": "b719e97ccf4d8d75"
+          },
+          "reply": "004beefd0eaa5ebe"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "55bdaeb5ac92f224",
+            "b": "04dac71c944cd24e"
+          },
+          "reply": "7a5b2243550ca6bf"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "8f4e16138832d04d",
+            "b": "ce839b1d4cddaa42"
+          },
+          "reply": "a2494f78639cd7b0"
+        },
+        {
+          "call": "answer",
+          "argument": 1,
+          "reply": {
+            "won": false,
+            "title": "Not the discrete log",
+            "detail": "Your k·G is not Q. The secret was k = 528.",
+            "additions": 30
+          }
+        }
+      ]
+    },
+    {
+      "name": "a long walk",
+      "exercise": "medium",
+      "draws": [
+        "00003038",
+        "c0d5574a190dc533",
+        "af9abb8745416081",
+        "17b711d2d6726987",
+        "94cc13f96b5698e5",
+        "95cc5475cadb563b",
+        "0a5f4f50b459e564",
+        "cbbfabe5bd612224",
+        "98cf2974d4fde115",
+        "eda48cac284bc076",
+        "b63d2949ec9cd9f4",
+        "68a67ea98eeeb950",
+        "954319d1ad393797",
+        "bcda936117bcd4e6",
+        "6fd97326ec83bc88",
+        "8b359fcd9c473528",
+        "203d951bef7c5a92",
+        "ce640f1b6fe041ac",
+        "222a585b16c36b10",
+        "15c1aba173441ee6",
+        "b80f44159b8d9292",
+        "d7c4ad8aae9f4e87",
+        "14694f8437322e52",
+        "c15ef27a552c0503",
+        "bbc729568ba79fe7",
+        "b0b59f9c9af93452",
+        "76e7c9c2e806bc78",
+        "d07d30681dba5a47",
+        "2c9718cda33c3ce3",
+        "63889d1303e937aa",
+        "2df3cb73a7a3190c",
+        "e0ec17bc7dfe724e",
+        "425580593642e11c",
+        "1c245a5d369023ec",
+        "43f58eafd06bb8a7",
+        "5878b13fe48e1cde",
+        "a0e221e55f081a30",
+        "009b33e30a7dbf15",
+        "fc5670847de4eb21",
+        "11eee8be78ab5d31",
+        "3e20ccb37a250451",
+        "9de65683097ca752",
+        "9b806142bebb3356",
+        "414eb67a48e5643e",
+        "a5cbc1c6ff1e93fa",
+        "1daf0c407f7d9909",
+        "85e068c9f86b4cf4",
+        "7726a4f9a016dbd2",
+        "fbdfe2871e6877ff",
+        "affa866c1dfc6962",
+        "23bd5a6864fadb2a"
+      ],
+      "secret": 12345,
+      "steps": [
+        {
+          "call": "info",
+          "argument": null,
+          "reply": {
+            "order": 64621,
+            "budget": 600,
+            "G": "c0d5574a190dc533",
+            "Q": "af9abb8745416081"
+          }
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "c0d5574a190dc533",
+            "b": "af9abb8745416081"
+          },
+          "reply": "17b711d2d6726987"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "17b711d2d6726987",
+            "b": "c0d5574a190dc533"
+          },
+          "reply": "94cc13f96b5698e5"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "94cc13f96b5698e5",
+            "b": "94cc13f96b5698e5"
+          },
+          "reply": "95cc5475cadb563b"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "94cc13f96b5698e5",
+            "b": "94cc13f96b5698e5"
+          },
+          "reply": "95cc5475cadb563b"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "94cc13f96b5698e5",
+            "b": "94cc13f96b5698e5"
+          },
+          "reply": "95cc5475cadb563b"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "95cc5475cadb563b",
+            "b": "95cc5475cadb563b"
+          },
+          "reply": "0a5f4f50b459e564"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "94cc13f96b5698e5",
+            "b": "c0d5574a190dc533"
+          },
+          "reply": "cbbfabe5bd612224"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "94cc13f96b5698e5",
+            "b": "0a5f4f50b459e564"
+          },
+          "reply": "98cf2974d4fde115"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "0a5f4f50b459e564",
+            "b": "c0d5574a190dc533"
+          },
+          "reply": "eda48cac284bc076"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "95cc5475cadb563b",
+            "b": "cbbfabe5bd612224"
+          },
+          "reply": "b63d2949ec9cd9f4"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "cbbfabe5bd612224",
+            "b": "95cc5475cadb563b"
+          },
+          "reply": "b63d2949ec9cd9f4"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "cbbfabe5bd612224",
+            "b": "0a5f4f50b459e564"
+          },
+          "reply": "68a67ea98eeeb950"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "95cc5475cadb563b",
+            "b": "c0d5574a190dc533"
+          },
+          "reply": "954319d1ad393797"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "17b711d2d6726987",
+            "b": "98cf2974d4fde115"
+          },
+          "reply": "bcda936117bcd4e6"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "b63d2949ec9cd9f4",
+            "b": "cbbfabe5bd612224"
+          },
+          "reply": "6fd97326ec83bc88"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "954319d1ad393797",
+            "b": "c0d5574a190dc533"
+          },
+          "reply": "8b359fcd9c473528"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "98cf2974d4fde115",
+            "b": "95cc5475cadb563b"
+          },
+          "reply": "203d951bef7c5a92"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "95cc5475cadb563b",
+            "b": "68a67ea98eeeb950"
+          },
+          "reply": "ce640f1b6fe041ac"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "cbbfabe5bd612224",
+            "b": "c0d5574a190dc533"
+          },
+          "reply": "222a585b16c36b10"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "ce640f1b6fe041ac",
+            "b": "94cc13f96b5698e5"
+          },
+          "reply": "15c1aba173441ee6"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "ce640f1b6fe041ac",
+            "b": "8b359fcd9c473528"
+          },
+          "reply": "b80f44159b8d9292"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "b63d2949ec9cd9f4",
+            "b": "15c1aba173441ee6"
+          },
+          "reply": "d7c4ad8aae9f4e87"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "eda48cac284bc076",
+            "b": "0a5f4f50b459e564"
+          },
+          "reply": "15c1aba173441ee6"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "95cc5475cadb563b",
+            "b": "6fd97326ec83bc88"
+          },
+          "reply": "14694f8437322e52"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "95cc5475cadb563b",
+            "b": "94cc13f96b5698e5"
+          },
+          "reply": "c15ef27a552c0503"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "0a5f4f50b459e564",
+            "b": "17b711d2d6726987"
+          },
+          "reply": "bbc729568ba79fe7"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "d7c4ad8aae9f4e87",
+            "b": "94cc13f96b5698e5"
+          },
+          "reply": "b0b59f9c9af93452"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "203d951bef7c5a92",
+            "b": "0a5f4f50b459e564"
+          },
+          "reply": "76e7c9c2e806bc78"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "95cc5475cadb563b",
+            "b": "222a585b16c36b10"
+          },
+          "reply": "d07d30681dba5a47"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "c15ef27a552c0503",
+            "b": "d7c4ad8aae9f4e87"
+          },
+          "reply": "2c9718cda33c3ce3"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "0a5f4f50b459e564",
+            "b": "2c9718cda33c3ce3"
+          },
+          "reply": "63889d1303e937aa"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "8b359fcd9c473528",
+            "b": "8b359fcd9c473528"
+          },
+          "reply": "2df3cb73a7a3190c"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "b0b59f9c9af93452",
+            "b": "c0d5574a190dc533"
+          },
+          "reply": "e0ec17bc7dfe724e"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "ce640f1b6fe041ac",
+            "b": "eda48cac284bc076"
+          },
+          "reply": "d7c4ad8aae9f4e87"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "d7c4ad8aae9f4e87",
+            "b": "c0d5574a190dc533"
+          },
+          "reply": "425580593642e11c"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "425580593642e11c",
+            "b": "c0d5574a190dc533"
+          },
+          "reply": "1c245a5d369023ec"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "76e7c9c2e806bc78",
+            "b": "b63d2949ec9cd9f4"
+          },
+          "reply": "43f58eafd06bb8a7"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "0a5f4f50b459e564",
+            "b": "bcda936117bcd4e6"
+          },
+          "reply": "5878b13fe48e1cde"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "76e7c9c2e806bc78",
+            "b": "c0d5574a190dc533"
+          },
+          "reply": "a0e221e55f081a30"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "95cc5475cadb563b",
+            "b": "cbbfabe5bd612224"
+          },
+          "reply": "b63d2949ec9cd9f4"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "b0b59f9c9af93452",
+            "b": "76e7c9c2e806bc78"
+          },
+          "reply": "009b33e30a7dbf15"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "95cc5475cadb563b",
+            "b": "2df3cb73a7a3190c"
+          },
+          "reply": "fc5670847de4eb21"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "a0e221e55f081a30",
+            "b": "76e7c9c2e806bc78"
+          },
+          "reply": "11eee8be78ab5d31"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "d7c4ad8aae9f4e87",
+            "b": "b80f44159b8d9292"
+          },
+          "reply": "3e20ccb37a250451"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "eda48cac284bc076",
+            "b": "c0d5574a190dc533"
+          },
+          "reply": "6fd97326ec83bc88"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "6fd97326ec83bc88",
+            "b": "11eee8be78ab5d31"
+          },
+          "reply": "9de65683097ca752"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "95cc5475cadb563b",
+            "b": "15c1aba173441ee6"
+          },
+          "reply": "9b806142bebb3356"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "0a5f4f50b459e564",
+            "b": "203d951bef7c5a92"
+          },
+          "reply": "76e7c9c2e806bc78"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "2c9718cda33c3ce3",
+            "b": "bcda936117bcd4e6"
+          },
+          "reply": "414eb67a48e5643e"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "d7c4ad8aae9f4e87",
+            "b": "98cf2974d4fde115"
+          },
+          "reply": "a5cbc1c6ff1e93fa"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "95cc5475cadb563b",
+            "b": "c0d5574a190dc533"
+          },
+          "reply": "954319d1ad393797"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "b63d2949ec9cd9f4",
+            "b": "c0d5574a190dc533"
+          },
+          "reply": "d07d30681dba5a47"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "954319d1ad393797",
+            "b": "954319d1ad393797"
+          },
+          "reply": "6fd97326ec83bc88"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "b63d2949ec9cd9f4",
+            "b": "2df3cb73a7a3190c"
+          },
+          "reply": "1daf0c407f7d9909"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "1c245a5d369023ec",
+            "b": "c0d5574a190dc533"
+          },
+          "reply": "85e068c9f86b4cf4"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "b80f44159b8d9292",
+            "b": "c0d5574a190dc533"
+          },
+          "reply": "7726a4f9a016dbd2"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "bbc729568ba79fe7",
+            "b": "0a5f4f50b459e564"
+          },
+          "reply": "fbdfe2871e6877ff"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "0a5f4f50b459e564",
+            "b": "8b359fcd9c473528"
+          },
+          "reply": "14694f8437322e52"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "6fd97326ec83bc88",
+            "b": "c0d5574a190dc533"
+          },
+          "reply": "affa866c1dfc6962"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "6fd97326ec83bc88",
+            "b": "414eb67a48e5643e"
+          },
+          "reply": "23bd5a6864fadb2a"
+        },
+        {
+          "call": "answer",
+          "argument": 12345,
+          "reply": {
+            "won": true,
+            "title": "Discrete log recovered: k·G = Q",
+            "detail": "You returned the secret k = 12345.",
+            "additions": 60
+          }
+        }
+      ]
+    },
+    {
+      "name": "the largest secret",
+      "exercise": "medium",
+      "draws": [
+        "0000fc6b",
+        "2c916f1aa9cdedae",
+        "4d6c044b0e585ab4",
+        "e65e72983cb254a1",
+        "e47a7c70bd4a3980",
+        "88bac284ac4949ad",
+        "38d8657562e49576",
+        "081ffa57f4d3c672"
+      ],
+      "secret": 64620,
+      "steps": [
+        {
+          "call": "info",
+          "argument": null,
+          "reply": {
+            "order": 64621,
+            "budget": 600,
+            "G": "2c916f1aa9cdedae",
+            "Q": "4d6c044b0e585ab4"
+          }
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "2c916f1aa9cdedae",
+            "b": "4d6c044b0e585ab4"
+          },
+          "reply": "e65e72983cb254a1"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "e65e72983cb254a1",
+            "b": "2c916f1aa9cdedae"
+          },
+          "reply": "2c916f1aa9cdedae"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "2c916f1aa9cdedae",
+            "b": "2c916f1aa9cdedae"
+          },
+          "reply": "e47a7c70bd4a3980"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "2c916f1aa9cdedae",
+            "b": "2c916f1aa9cdedae"
+          },
+          "reply": "e47a7c70bd4a3980"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "2c916f1aa9cdedae",
+            "b": "2c916f1aa9cdedae"
+          },
+          "reply": "e47a7c70bd4a3980"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "e47a7c70bd4a3980",
+            "b": "e47a7c70bd4a3980"
+          },
+          "reply": "88bac284ac4949ad"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "2c916f1aa9cdedae",
+            "b": "2c916f1aa9cdedae"
+          },
+          "reply": "e47a7c70bd4a3980"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "2c916f1aa9cdedae",
+            "b": "88bac284ac4949ad"
+          },
+          "reply": "38d8657562e49576"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "88bac284ac4949ad",
+            "b": "2c916f1aa9cdedae"
+          },
+          "reply": "38d8657562e49576"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "e47a7c70bd4a3980",
+            "b": "e47a7c70bd4a3980"
+          },
+          "reply": "88bac284ac4949ad"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "e47a7c70bd4a3980",
+            "b": "e47a7c70bd4a3980"
+          },
+          "reply": "88bac284ac4949ad"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "e47a7c70bd4a3980",
+            "b": "88bac284ac4949ad"
+          },
+          "reply": "081ffa57f4d3c672"
+        },
+        {
+          "call": "answer",
+          "argument": 64620,
+          "reply": {
+            "won": true,
+            "title": "Discrete log recovered: k·G = Q",
+            "detail": "You returned the secret k = 64620.",
+            "additions": 12
+          }
+        }
+      ]
+    },
+    {
+      "name": "one addition past the budget",
+      "exercise": "starved",
+      "draws": [
+        "afc8ed00",
+        "21eae794a9f0b36f",
+        "c2e8a2bb66b4de0c",
+        "d7e1dd52e3225c4e",
+        "9c3c46a314145677",
+        "5100cd09a4b86a1c",
+        "fcf98e90548dd82f",
+        "975ca2b6cb4d62a9",
+        "1cb78ed7363ed4c8",
+        "b128e3dd086b3f5e",
+        "1d4a1714f727730d",
+        "7529c09c9c29f279",
+        "5928d353d6e4b6c5",
+        "5388b5adecd608f2",
+        "3e2fbbd865bbb724",
+        "8f6a03af004a8f5d",
+        "50180850010b2a23",
+        "af04a9a9e94eb51a",
+        "7ce5c65d5f69cbbd",
+        "f4604aff5270bce7",
+        "ccefd64f96a52c32",
+        "9aa31ea3a74dc177",
+        "4d74241ced10ddf0",
+        "879c198618b8c090",
+        "08f6b559c876e294",
+        "ecfc05dbb3bd3bbb",
+        "b60a271a350caed6",
+        "8eb86e711feb450b",
+        "589910cdfc94d28c",
+        "5238d755a0d1989f",
+        "3638a800c6e5d63b",
+        "a44c40ff73859ebb",
+        "5b0d2f6df1545270",
+        "37177f0e38742ecc",
+        "3cec8f0f36094cce",
+        "468108da22be391b",
+        "946bd1e14307b1c9",
+        "d4582e28b264bad8",
+        "0bda2e62734e0fdc",
+        "a14edbbe3a17c7ba",
+        "42e436bebb5b92da",
+        "b70c18408fea2774",
+        "95d8431e7776ca50",
+        "81516e77c1712227",
+        "642da54cbdf36692",
+        "9308229d333146c4",
+        "9a9fb0c88f1bae26",
+        "d71461565fd4dcc1",
+        "c29890cf8346d876",
+        "2913f45899663c73",
+        "92e94937910f5861",
+        "5827e6190ed9a717",
+        "2da82a8653958e2b",
+        "4240dad695764b66",
+        "75bf9a251ec4ea12"
+      ],
+      "secret": null,
+      "steps": [
+        {
+          "call": "add",
+          "argument": {
+            "a": "21eae794a9f0b36f",
+            "b": "c2e8a2bb66b4de0c"
+          },
+          "reply": "d7e1dd52e3225c4e"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "d7e1dd52e3225c4e",
+            "b": "21eae794a9f0b36f"
+          },
+          "reply": "9c3c46a314145677"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "9c3c46a314145677",
+            "b": "9c3c46a314145677"
+          },
+          "reply": "5100cd09a4b86a1c"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "9c3c46a314145677",
+            "b": "9c3c46a314145677"
+          },
+          "reply": "5100cd09a4b86a1c"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "9c3c46a314145677",
+            "b": "9c3c46a314145677"
+          },
+          "reply": "5100cd09a4b86a1c"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "5100cd09a4b86a1c",
+            "b": "5100cd09a4b86a1c"
+          },
+          "reply": "fcf98e90548dd82f"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "9c3c46a314145677",
+            "b": "21eae794a9f0b36f"
+          },
+          "reply": "975ca2b6cb4d62a9"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "9c3c46a314145677",
+            "b": "fcf98e90548dd82f"
+          },
+          "reply": "1cb78ed7363ed4c8"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "fcf98e90548dd82f",
+            "b": "21eae794a9f0b36f"
+          },
+          "reply": "b128e3dd086b3f5e"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "5100cd09a4b86a1c",
+            "b": "975ca2b6cb4d62a9"
+          },
+          "reply": "1d4a1714f727730d"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "975ca2b6cb4d62a9",
+            "b": "5100cd09a4b86a1c"
+          },
+          "reply": "1d4a1714f727730d"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "975ca2b6cb4d62a9",
+            "b": "fcf98e90548dd82f"
+          },
+          "reply": "7529c09c9c29f279"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "5100cd09a4b86a1c",
+            "b": "21eae794a9f0b36f"
+          },
+          "reply": "5928d353d6e4b6c5"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "d7e1dd52e3225c4e",
+            "b": "1cb78ed7363ed4c8"
+          },
+          "reply": "5388b5adecd608f2"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "1d4a1714f727730d",
+            "b": "975ca2b6cb4d62a9"
+          },
+          "reply": "3e2fbbd865bbb724"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "5928d353d6e4b6c5",
+            "b": "21eae794a9f0b36f"
+          },
+          "reply": "8f6a03af004a8f5d"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "1cb78ed7363ed4c8",
+            "b": "5100cd09a4b86a1c"
+          },
+          "reply": "50180850010b2a23"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "5100cd09a4b86a1c",
+            "b": "7529c09c9c29f279"
+          },
+          "reply": "af04a9a9e94eb51a"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "975ca2b6cb4d62a9",
+            "b": "21eae794a9f0b36f"
+          },
+          "reply": "7ce5c65d5f69cbbd"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "af04a9a9e94eb51a",
+            "b": "9c3c46a314145677"
+          },
+          "reply": "f4604aff5270bce7"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "af04a9a9e94eb51a",
+            "b": "8f6a03af004a8f5d"
+          },
+          "reply": "ccefd64f96a52c32"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "1d4a1714f727730d",
+            "b": "f4604aff5270bce7"
+          },
+          "reply": "9aa31ea3a74dc177"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "b128e3dd086b3f5e",
+            "b": "fcf98e90548dd82f"
+          },
+          "reply": "f4604aff5270bce7"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "5100cd09a4b86a1c",
+            "b": "3e2fbbd865bbb724"
+          },
+          "reply": "4d74241ced10ddf0"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "5100cd09a4b86a1c",
+            "b": "9c3c46a314145677"
+          },
+          "reply": "879c198618b8c090"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "fcf98e90548dd82f",
+            "b": "d7e1dd52e3225c4e"
+          },
+          "reply": "08f6b559c876e294"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "9aa31ea3a74dc177",
+            "b": "9c3c46a314145677"
+          },
+          "reply": "ecfc05dbb3bd3bbb"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "50180850010b2a23",
+            "b": "fcf98e90548dd82f"
+          },
+          "reply": "b60a271a350caed6"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "5100cd09a4b86a1c",
+            "b": "7ce5c65d5f69cbbd"
+          },
+          "reply": "8eb86e711feb450b"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "879c198618b8c090",
+            "b": "9aa31ea3a74dc177"
+          },
+          "reply": "589910cdfc94d28c"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "fcf98e90548dd82f",
+            "b": "589910cdfc94d28c"
+          },
+          "reply": "5238d755a0d1989f"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "8f6a03af004a8f5d",
+            "b": "8f6a03af004a8f5d"
+          },
+          "reply": "3638a800c6e5d63b"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "ecfc05dbb3bd3bbb",
+            "b": "21eae794a9f0b36f"
+          },
+          "reply": "a44c40ff73859ebb"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "af04a9a9e94eb51a",
+            "b": "b128e3dd086b3f5e"
+          },
+          "reply": "9aa31ea3a74dc177"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "9aa31ea3a74dc177",
+            "b": "21eae794a9f0b36f"
+          },
+          "reply": "5b0d2f6df1545270"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "5b0d2f6df1545270",
+            "b": "21eae794a9f0b36f"
+          },
+          "reply": "37177f0e38742ecc"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "b60a271a350caed6",
+            "b": "1d4a1714f727730d"
+          },
+          "reply": "3cec8f0f36094cce"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "fcf98e90548dd82f",
+            "b": "5388b5adecd608f2"
+          },
+          "reply": "468108da22be391b"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "b60a271a350caed6",
+            "b": "21eae794a9f0b36f"
+          },
+          "reply": "946bd1e14307b1c9"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "5100cd09a4b86a1c",
+            "b": "975ca2b6cb4d62a9"
+          },
+          "reply": "1d4a1714f727730d"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "ecfc05dbb3bd3bbb",
+            "b": "b60a271a350caed6"
+          },
+          "reply": "d4582e28b264bad8"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "5100cd09a4b86a1c",
+            "b": "3638a800c6e5d63b"
+          },
+          "reply": "0bda2e62734e0fdc"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "946bd1e14307b1c9",
+            "b": "b60a271a350caed6"
+          },
+          "reply": "a14edbbe3a17c7ba"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "9aa31ea3a74dc177",
+            "b": "ccefd64f96a52c32"
+          },
+          "reply": "42e436bebb5b92da"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "b128e3dd086b3f5e",
+            "b": "21eae794a9f0b36f"
+          },
+          "reply": "3e2fbbd865bbb724"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "3e2fbbd865bbb724",
+            "b": "a14edbbe3a17c7ba"
+          },
+          "reply": "b70c18408fea2774"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "5100cd09a4b86a1c",
+            "b": "f4604aff5270bce7"
+          },
+          "reply": "95d8431e7776ca50"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "fcf98e90548dd82f",
+            "b": "50180850010b2a23"
+          },
+          "reply": "b60a271a350caed6"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "589910cdfc94d28c",
+            "b": "5388b5adecd608f2"
+          },
+          "reply": "81516e77c1712227"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "9aa31ea3a74dc177",
+            "b": "1cb78ed7363ed4c8"
+          },
+          "reply": "642da54cbdf36692"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "5100cd09a4b86a1c",
+            "b": "21eae794a9f0b36f"
+          },
+          "reply": "5928d353d6e4b6c5"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "1d4a1714f727730d",
+            "b": "21eae794a9f0b36f"
+          },
+          "reply": "8eb86e711feb450b"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "5928d353d6e4b6c5",
+            "b": "5928d353d6e4b6c5"
+          },
+          "reply": "3e2fbbd865bbb724"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "1d4a1714f727730d",
+            "b": "3638a800c6e5d63b"
+          },
+          "reply": "9308229d333146c4"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "37177f0e38742ecc",
+            "b": "21eae794a9f0b36f"
+          },
+          "reply": "9a9fb0c88f1bae26"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "ccefd64f96a52c32",
+            "b": "21eae794a9f0b36f"
+          },
+          "reply": "d71461565fd4dcc1"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "08f6b559c876e294",
+            "b": "fcf98e90548dd82f"
+          },
+          "reply": "c29890cf8346d876"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "fcf98e90548dd82f",
+            "b": "8f6a03af004a8f5d"
+          },
+          "reply": "4d74241ced10ddf0"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "3e2fbbd865bbb724",
+            "b": "21eae794a9f0b36f"
+          },
+          "reply": "2913f45899663c73"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "3e2fbbd865bbb724",
+            "b": "81516e77c1712227"
+          },
+          "reply": "92e94937910f5861"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "589910cdfc94d28c",
+            "b": "21eae794a9f0b36f"
+          },
+          "reply": "5827e6190ed9a717"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "1d4a1714f727730d",
+            "b": "0bda2e62734e0fdc"
+          },
+          "reply": "2da82a8653958e2b"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "642da54cbdf36692",
+            "b": "879c198618b8c090"
+          },
+          "reply": "4240dad695764b66"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "5238d755a0d1989f",
+            "b": "2913f45899663c73"
+          },
+          "reply": "75bf9a251ec4ea12"
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "21eae794a9f0b36f",
+            "b": "21eae794a9f0b36f"
+          },
+          "error": "This game allows at most 64 additions."
+        },
+        {
+          "call": "info",
+          "argument": null,
+          "error": "This game allows at most 64 additions."
+        },
+        {
+          "call": "answer",
+          "argument": 1,
+          "error": "This game allows at most 64 additions."
+        }
+      ]
+    },
+    {
+      "name": "a call after the answer",
+      "exercise": "starved",
+      "draws": ["00000008", "874c2ad3c33e0c48", "d0b542a4d663bc12"],
+      "secret": 9,
+      "steps": [
+        {
+          "call": "answer",
+          "argument": 9,
+          "reply": {
+            "won": true,
+            "title": "Discrete log recovered: k·G = Q",
+            "detail": "You returned the secret k = 9.",
+            "additions": 0
+          }
+        },
+        {
+          "call": "info",
+          "argument": null,
+          "error": "This game is already closed."
+        }
+      ]
+    },
+    {
+      "name": "info refuses this argument (1)",
+      "exercise": "small",
+      "draws": ["dbb0b5ad", "ccfa7d40e75b8aa8", "8ed28513bcb75b98"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "info",
+          "argument": 1,
+          "error": "Call info(None)."
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "ccfa7d40e75b8aa8",
+            "b": "ccfa7d40e75b8aa8"
+          },
+          "error": "Call info(None)."
+        }
+      ]
+    },
+    {
+      "name": "info refuses this argument (2)",
+      "exercise": "small",
+      "draws": ["98417e68", "186cc595fabe1865", "8fda31ced3a3082e"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "info",
+          "argument": 0,
+          "error": "Call info(None)."
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "186cc595fabe1865",
+            "b": "186cc595fabe1865"
+          },
+          "error": "Call info(None)."
+        }
+      ]
+    },
+    {
+      "name": "info refuses this argument (3)",
+      "exercise": "small",
+      "draws": ["5a22e1aa", "bd5a1d669e524d30", "4f29d84916a231be"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "info",
+          "argument": "",
+          "error": "Call info(None)."
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "bd5a1d669e524d30",
+            "b": "bd5a1d669e524d30"
+          },
+          "error": "Call info(None)."
+        }
+      ]
+    },
+    {
+      "name": "info refuses this argument (4)",
+      "exercise": "small",
+      "draws": ["be2246ba", "0ce14de1b8843183", "a45deacec75769f5"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "info",
+          "argument": {},
+          "error": "Call info(None)."
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "0ce14de1b8843183",
+            "b": "0ce14de1b8843183"
+          },
+          "error": "Call info(None)."
+        }
+      ]
+    },
+    {
+      "name": "info refuses this argument (5)",
+      "exercise": "small",
+      "draws": ["181e2261", "69cdf8ef50e4c207", "5d0477fdb88400ae"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "info",
+          "argument": [],
+          "error": "Call info(None)."
+        },
+        {
+          "call": "add",
+          "argument": {
+            "a": "69cdf8ef50e4c207",
+            "b": "69cdf8ef50e4c207"
+          },
+          "error": "Call info(None)."
+        }
+      ]
+    },
+    {
+      "name": "add refuses this argument (1)",
+      "exercise": "small",
+      "draws": ["c64705ee", "9d7b92d6cbb57091", "3b89a6e5561be243"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "add",
+          "argument": ["x", "y"],
+          "error": "add expects {\"a\": label, \"b\": label}."
+        },
+        {
+          "call": "info",
+          "argument": null,
+          "error": "add expects {\"a\": label, \"b\": label}."
+        }
+      ]
+    },
+    {
+      "name": "add refuses this argument (2)",
+      "exercise": "small",
+      "draws": ["dbf58250", "701b3612e456d3da", "6e1043a7ed3b16ed"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "add",
+          "argument": null,
+          "error": "add expects {\"a\": label, \"b\": label}."
+        },
+        {
+          "call": "info",
+          "argument": null,
+          "error": "add expects {\"a\": label, \"b\": label}."
+        }
+      ]
+    },
+    {
+      "name": "add refuses this argument (3)",
+      "exercise": "small",
+      "draws": ["d9459a41", "4d1a283dca7aa77e", "532dd44df9b03dda"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "add",
+          "argument": "deadbeefdeadbeef",
+          "error": "add expects {\"a\": label, \"b\": label}."
+        },
+        {
+          "call": "info",
+          "argument": null,
+          "error": "add expects {\"a\": label, \"b\": label}."
+        }
+      ]
+    },
+    {
+      "name": "add refuses this argument (4)",
+      "exercise": "small",
+      "draws": ["80f8aeaa", "bae457800ab46bff", "d80f6f1d21db545f"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "add",
+          "argument": 7,
+          "error": "add expects {\"a\": label, \"b\": label}."
+        },
+        {
+          "call": "info",
+          "argument": null,
+          "error": "add expects {\"a\": label, \"b\": label}."
+        }
+      ]
+    },
+    {
+      "name": "add refuses this argument (5)",
+      "exercise": "small",
+      "draws": ["2dd43cd8", "327f16152b481699", "6436323899d3dca4"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "add",
+          "argument": {},
+          "error": "Pass labels this game has given you."
+        },
+        {
+          "call": "info",
+          "argument": null,
+          "error": "Pass labels this game has given you."
+        }
+      ]
+    },
+    {
+      "name": "add refuses this argument (6)",
+      "exercise": "small",
+      "draws": ["a2e05c21", "3ef31a623f0206e2", "2e381e9ace4fa0dc"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "add",
+          "argument": {
+            "a": "deadbeefdeadbeef",
+            "b": "deadbeefdeadbeef"
+          },
+          "error": "Pass labels this game has given you."
+        },
+        {
+          "call": "info",
+          "argument": null,
+          "error": "Pass labels this game has given you."
+        }
+      ]
+    },
+    {
+      "name": "add refuses this argument (7)",
+      "exercise": "small",
+      "draws": ["0605ecf4", "245d652e81c9ff02", "dd0e3d96ccb2ee4f"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "add",
+          "argument": {
+            "a": 1,
+            "b": 2
+          },
+          "error": "Pass labels this game has given you."
+        },
+        {
+          "call": "info",
+          "argument": null,
+          "error": "Pass labels this game has given you."
+        }
+      ]
+    },
+    {
+      "name": "add refuses this argument (8)",
+      "exercise": "small",
+      "draws": ["4fda2b02", "2ccb0c78855b8572", "b2435328ccb9899f"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "add",
+          "argument": {
+            "a": null,
+            "b": null
+          },
+          "error": "Pass labels this game has given you."
+        },
+        {
+          "call": "info",
+          "argument": null,
+          "error": "Pass labels this game has given you."
+        }
+      ]
+    },
+    {
+      "name": "this answer is refused (1)",
+      "exercise": "small",
+      "draws": ["9124ac10", "029679353517691e", "eec7db753ea8248a"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "answer",
+          "argument": 0,
+          "error": "Return k as an integer from 1 to 598."
+        }
+      ]
+    },
+    {
+      "name": "this answer is refused (2)",
+      "exercise": "small",
+      "draws": ["28f54213", "7bf0693c227f0da8", "7d38171f5086479d"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "answer",
+          "argument": -1,
+          "error": "Return k as an integer from 1 to 598."
+        }
+      ]
+    },
+    {
+      "name": "this answer is refused (3)",
+      "exercise": "small",
+      "draws": ["98a63587", "dd10138723d3c804", "86b67ada53993826"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "answer",
+          "argument": 599,
+          "error": "Return k as an integer from 1 to 598."
+        }
+      ]
+    },
+    {
+      "name": "this answer is refused (4)",
+      "exercise": "small",
+      "draws": ["fb88f375", "be65e67c65cf2798", "a2c3cf1e30a2c55b"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "answer",
+          "argument": 600,
+          "error": "Return k as an integer from 1 to 598."
+        }
+      ]
+    },
+    {
+      "name": "this answer is refused (5)",
+      "exercise": "small",
+      "draws": ["e4bfe12c", "025e472ccce828f9", "f720f25505df11c6"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "answer",
+          "argument": 1.5,
+          "error": "Return k as an integer from 1 to 598."
+        }
+      ]
+    },
+    {
+      "name": "this answer is refused (6)",
+      "exercise": "small",
+      "draws": ["9a674390", "02a74a2672c9ecc4", "c625926b89868230"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "answer",
+          "argument": "7",
+          "error": "Return k as an integer from 1 to 598."
+        }
+      ]
+    },
+    {
+      "name": "this answer is refused (7)",
+      "exercise": "small",
+      "draws": ["a7182dd0", "a58414a831a3fc1b", "07238d67d785282d"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "answer",
+          "argument": [7],
+          "error": "Return k as an integer from 1 to 598."
+        }
+      ]
+    },
+    {
+      "name": "this answer is refused (8)",
+      "exercise": "small",
+      "draws": ["99cc2576", "93aaa1f79f09980d", "73cbc9cb9585acc4"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "answer",
+          "argument": null,
+          "error": "Return k as an integer from 1 to 598."
+        }
+      ]
+    },
+    {
+      "name": "this answer is refused (9)",
+      "exercise": "small",
+      "draws": ["c2d4cb48", "e4c2716b0302c8e9", "59be2a8432fd8966"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "answer",
+          "argument": true,
+          "error": "Return k as an integer from 1 to 598."
+        }
+      ]
+    },
+    {
+      "name": "this answer is refused (10)",
+      "exercise": "small",
+      "draws": ["b759b5c1", "527cbec842d50e2f", "41236fc3b5a41df7"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "answer",
+          "argument": {},
+          "error": "Return k as an integer from 1 to 598."
+        }
+      ]
+    },
+    {
+      "name": "this answer is refused in the larger group",
+      "exercise": "medium",
+      "draws": ["50db0d68", "bbb4cd75f6f4a5d8", "f2078fbab4769cb5"],
+      "secret": null,
+      "steps": [
+        {
+          "call": "answer",
+          "argument": 64621,
+          "error": "Return k as an integer from 1 to 64620."
+        }
+      ]
+    }
+  ]
+}

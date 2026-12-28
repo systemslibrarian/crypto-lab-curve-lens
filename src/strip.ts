@@ -9,7 +9,7 @@ const EXHIBITS: ReadonlyArray<{ id: string; title: string }> = [
   { id: 'exhibit-3', title: 'Break the Discrete Log' },
   { id: 'exhibit-4', title: 'Curve Comparison' },
   { id: 'exhibit-5', title: 'ECDH Live Demo' },
-  { id: 'attack-challenge', title: 'Challenge' },
+  { id: 'challenge', title: 'Challenge' },
 ];
 
 export function exhibitStripMarkup(): string {

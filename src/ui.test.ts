@@ -56,7 +56,7 @@ function coordsOf(el: Element): { x: number; y: number } {
 }
 
 describe('app rendering', () => {
-  it('renders all five panels and the attack challenge without throwing', () => {
+  it('renders all five panels and the Challenge without throwing', () => {
     const root = mount();
     const headings = Array.from(root.querySelectorAll('.panel h2')).map((h) => h.textContent);
     expect(headings).toEqual([
@@ -65,7 +65,7 @@ describe('app rendering', () => {
       'Break the Discrete Log',
       'Curve Comparison',
       'ECDH Live Demo',
-      'Attack Challenge: find k from Q = k·G',
+      'Challenge',
     ]);
   });
 
@@ -98,7 +98,7 @@ describe('exhibit strip', () => {
     expect(links.map((link) => link.getAttribute('href'))).toEqual(
       panels.map((panel) => `#${panel.id}`),
     );
-    expect(links.at(-1)?.getAttribute('href')).toBe('#attack-challenge');
+    expect(links.at(-1)?.getAttribute('href')).toBe('#challenge');
     // The number is hidden from the accessible name; the title alone names the link.
     expect(links.at(-1)?.lastChild?.textContent?.trim()).toBe('Challenge');
     expect(links.at(-1)?.querySelector('[aria-hidden="true"]')?.textContent).toBe('06');

@@ -994,7 +994,7 @@ function buildAppMarkup(state: AppState): string {
         >${state.theme === 'dark' ? '🌙' : '☀️'}</button>
       </header>
 
-      <p class="challenge-callout"><a href="#attack-challenge">Challenge — write your own attack in JavaScript and measure it →</a></p>
+      <p class="challenge-callout"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></p>
       ${exhibitStripMarkup()}
       <main id="main-content">
 

@@ -39,15 +39,19 @@ The **New York Times** reported on 7 December that an unnamed source described a
 
 The comparison table separates NSA inventory status, Chrome CA policy, and the EF warning for every production curve displayed. P-384 is a follow-up and is not added to the selectors in this update.
 
-## Attack Challenge
+## Challenge
 
-Students write their own discrete-log search in JavaScript, in the shared Crypto Lab student runner (`crypto-lab-hidden-bit`, pinned at a reviewed commit). Each game draws a fresh secret k with `crypto.getRandomValues` and publishes Q = k·G. The program never sees coordinates: every point is a random label, `oracle.info(null)` is free, and every `oracle.add({ a, b })` costs 1 of the budget (the generic group model). The program returns k, a whole number from 1 to order − 1, and wins when k·G = Q. The first error stops the batch: an addition past the budget, an unknown label, an answer outside the range, an exception, more than 1,024 calls, or a game longer than 2 seconds.
+Students write their own discrete-log search in Python, at the end of the page. The program runs in the browser, in the shared Crypto Lab student runner (`crypto-lab-hidden-bit`, pinned at a reviewed commit). Python itself is served from this site and loads only after the first Run.
+
+Each game draws a fresh secret k with `crypto.getRandomValues` and publishes Q = k·G. The program `recover(oracle)` never sees coordinates: every point is a random label. `oracle.info(None)` is free, and every `oracle.add({"a": ..., "b": ...})` costs 1 of the budget (the generic group model). The program returns k, a whole number from 1 to order − 1, and wins when k·G = Q. The first error stops the batch: an addition past the budget, an unknown label, an answer outside the range, an exception, more than 1,024 calls, or a game longer than 4 seconds.
 
 - **599 points, 600 additions:** walking the multiples of G finds every k.
 - **64,621 points, 600 additions:** the walk finds k only when k ≤ 601 (about 0.93%); baby-step giant-step finds every k with at most 521 additions.
 - **Control: only 64 additions:** baby-step giant-step finds exactly k ≤ 736, about 1.1%, inside the q²/n bound (about 6%).
 
-The game, the predictions and the checker's 20 tested mutations are in [docs/attack-challenge.md](docs/attack-challenge.md).
+The same games also run at home: the page offers a Python kit (`curve-lens-python-kit.zip`, built from [python/](python/README.md)) that needs only Python 3.9 or newer.
+
+The game, the predictions and the checker's 32 tested mutations are in [docs/attack-challenge.md](docs/attack-challenge.md).
 
 ## When to Use It
 
@@ -102,7 +106,7 @@ npm run dev
 ```bash
 npm install      # install dependencies
 npm run dev      # start the Vite dev server
-npm test         # run the Vitest suite (arithmetic, real-curve vectors, DOM smoke tests)
+npm test         # run the Vitest suite (arithmetic, real-curve vectors, DOM smoke tests, Python kit; needs python3)
 npm run lint     # ESLint + Prettier check
 npm run format   # apply Prettier
 npm run build    # typecheck (tsc --noEmit) + production build

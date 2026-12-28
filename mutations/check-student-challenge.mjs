@@ -1,7 +1,7 @@
 /**
- * Student Attack Challenge: every mutation below breaks the CHALLENGER or the
- * CHECKER (never the display), and each must be caught by a named owning
- * assertion in an executed test. Syntax, import and unrelated runtime failures
+ * Student Challenge: every mutation below breaks the page's game, the panel, a
+ * worked Python program or the take-home kit, and each must be caught by a named
+ * owning assertion in an executed test. Syntax, import and unrelated runtime failures
  * do not count. Adapted from crypto-lab-nonce-collision's runner of the same
  * name; the restored source must pass the same tests it passed before.
  *
@@ -12,6 +12,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  realpathSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -23,18 +24,45 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const temporary = mkdtempSync(join(tmpdir(), 'curve-lens-challenge-mutations-'));
+const temporary = realpathSync(mkdtempSync(join(tmpdir(), 'curve-lens-challenge-mutations-')));
+/** The evidence is published, so it names files from the top of the repository. */
+const withoutLocalPaths = (text) =>
+  text.replaceAll(temporary, '.').replaceAll(realpathSync(root), '.').replaceAll(root, '.');
 const C = 'src/dlog-challenge.ts';
 const S = 'src/student-challenge.ts';
-const TESTS = ['src/dlog-challenge.test.ts', 'src/student-challenge.test.ts'];
+const WALK = 'python/solutions/walk.py';
+const BABY_GIANT = 'python/solutions/baby_giant.py';
+const KIT_GAME = 'python/oracle.py';
+const KIT_RUN = 'python/run_game.py';
+/** This file runs all of the kit's own tests, so only mutations that it owns run it. */
+const KIT_TEST = 'tests/python-kit.test.ts';
+const TESTS = [
+  'src/dlog-challenge.test.ts',
+  'src/student-challenge.test.ts',
+  'tests/worked-programs.test.ts',
+  KIT_TEST,
+];
+/** The other files that these tests use. The evidence names the version of each. */
+const TEST_FILES = [
+  ...TESTS,
+  'tests/python-program.ts',
+  'tests/games-fixture.ts',
+  'python/fixtures/games.json',
+  'python/tests/test_kit.py',
+  'python/tests/test_separate_process.py',
+];
 const digest = (text) => createHash('sha256').update(text).digest('hex');
 const originals = Object.fromEntries(
-  [C, S].map((file) => [file, readFileSync(join(root, file), 'utf8')]),
+  [C, S, WALK, BABY_GIANT, KIT_GAME, KIT_RUN].map((file) => [
+    file,
+    readFileSync(join(root, file), 'utf8'),
+  ]),
 );
 const lockedRunner = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8')).packages[
   'node_modules/crypto-lab-hidden-bit'
 ];
 
+const KIT_OWN_TESTS = 'passes its own tests (python3 -m unittest)';
 /** Each mutation names the test title that must fail with an assertion. */
 const owners = {
   'scorer checks (k + 1)\u00b7G': 'publishes Q = k\u00b7G as a label and accepts exactly k',
@@ -63,8 +91,24 @@ const owners = {
     'reports a win and a loss with their own title, detail, transcript and record',
   'loss reported with the win title':
     'reports a win and a loss with their own title, detail, transcript and record',
-  'shared forgery explanation shown':
+  'shared recovery explanation shown':
     'explains the success rate as finding k, also after a change of exercise',
+  'shared quick reference shown': 'says in the quick reference that this game returns a number',
+  'an old link name forgotten':
+    'opens the Challenge from links with its old names, and keeps the page state',
+  'wrong worked program shown':
+    'has the starter and the worked programs that the page shows for each exercise',
+  'walk stops one addition early':
+    'brute force covers exactly k \u2264 601 in the 64,621-point group',
+  'giant steps stop one addition early': 'with 64 additions it covers exactly k \u2264 736',
+  'giant steps computed with + j': 'baby-step giant-step finds every k in the 64,621-point group',
+  'kit: control budget differs':
+    'names the three exercises as the page does, with the same curves and budgets',
+  'kit: one addition past the budget': KIT_OWN_TESTS,
+  'kit: scorer checks (k + 1)\u00b7G': KIT_OWN_TESTS,
+  'kit: biased scalar': KIT_OWN_TESTS,
+  'kit: forgotten sticky failure': KIT_OWN_TESTS,
+  'kit: the program can reach the secret': KIT_OWN_TESTS,
 };
 
 /** [name, [[file, before, after], ...]] — each anchor must occur exactly once. */
@@ -148,7 +192,52 @@ const mutations = [
       ],
     ],
   ],
-  ['shared forgery explanation shown', [[S, '    onMount: explainSuccessRate,\n', '']]],
+  [
+    'shared recovery explanation shown',
+    [
+      [
+        S,
+        "metric: { kind: 'recovery', explanation: SUCCESS_EXPLANATION },",
+        "metric: { kind: 'recovery' },",
+      ],
+    ],
+  ],
+  [
+    'shared quick reference shown',
+    [[S, 'onMount: fitQuickReference,', 'onMount: () => fitQuickReference,']],
+  ],
+  [
+    'an old link name forgotten',
+    [[S, "['#attack-challenge', '#student-adversary']", "['#attack-challenge']"]],
+  ],
+  [
+    'wrong worked program shown',
+    [
+      [
+        S,
+        "python: babyGiantProgram,\n      title: 'Baby-step giant-step on a budget',",
+        "python: walkProgram,\n      title: 'Baby-step giant-step on a budget',",
+      ],
+    ],
+  ],
+  ['walk stops one addition early', [[WALK, 'if k > budget:', 'if k >= budget:']]],
+  ['giant steps stop one addition early', [[BABY_GIANT, 'if left == 0:', 'if left == 1:']]],
+  ['giant steps computed with + j', [[BABY_GIANT, 'return i * m - j', 'return i * m + j']]],
+  ['kit: control budget differs', [[KIT_GAME, '"budget": 64,', '"budget": 65,']]],
+  [
+    'kit: one addition past the budget',
+    [[KIT_GAME, 'if self.additions >= self.budget:', 'if self.additions > self.budget:']],
+  ],
+  [
+    'kit: scorer checks (k + 1)\u00b7G',
+    [[KIT_GAME, 'multiply(self.curve, int(answer),', 'multiply(self.curve, int(answer) + 1,']],
+  ],
+  ['kit: biased scalar', [[KIT_GAME, 'if value < limit:', 'if True:']]],
+  ['kit: forgotten sticky failure', [[KIT_GAME, 'if self._failure:', 'if False:']]],
+  [
+    'kit: the program can reach the secret',
+    [[KIT_RUN, 'PUBLIC_METHODS = ("info", "add")', 'PUBLIC_METHODS = ("info", "add", "check")']],
+  ],
 ];
 
 const evidence = {
@@ -160,7 +249,7 @@ const evidence = {
     Object.entries(originals).map(([file, text]) => [file, digest(text)]),
   ),
   testsSha256: Object.fromEntries(
-    TESTS.map((file) => [file, digest(readFileSync(join(root, file), 'utf8'))]),
+    TEST_FILES.map((file) => [file, digest(readFileSync(join(root, file), 'utf8'))]),
   ),
   runnerSha256: digest(readFileSync(fileURLToPath(import.meta.url), 'utf8')),
   sharedRunner: { resolved: lockedRunner.resolved, integrity: lockedRunner.integrity },
@@ -183,7 +272,7 @@ function requireBuild(label) {
     );
 }
 
-function runTests() {
+function runTests(tests = TESTS) {
   const reportPath = join(temporary, 'mutation-test-report.json');
   rmSync(reportPath, { force: true });
   const result = spawnSync(
@@ -191,7 +280,7 @@ function runTests() {
     [
       join(root, 'node_modules/vitest/vitest.mjs'),
       'run',
-      ...TESTS,
+      ...tests,
       '--reporter=json',
       `--outputFile=${reportPath}`,
       '--maxWorkers=2',
@@ -247,7 +336,14 @@ try {
       writeFileSync(join(temporary, file), current.replace(before, after));
     }
     requireBuild(`Mutation ${name}`);
-    const result = runTests();
+    const kitOwned = [
+      KIT_OWN_TESTS,
+      owners['wrong worked program shown'],
+      owners['kit: control budget differs'],
+    ];
+    const result = runTests(
+      kitOwned.includes(owners[name]) ? [KIT_TEST] : TESTS.filter((file) => file !== KIT_TEST),
+    );
     if (result.code === 0) throw new Error(`SURVIVED: ${name}`);
     const owner = result.failedAssertions.find((test) => test.name.endsWith(owners[name]));
     if (
@@ -265,7 +361,7 @@ try {
     evidence.mutations.push({
       name,
       owner: owner.name,
-      failureMessages: owner.messages.map((m) => m.slice(0, 600)),
+      failureMessages: owner.messages.map((m) => withoutLocalPaths(m).slice(0, 600)),
       otherFailures: result.failedAssertions.filter((t) => t !== owner).map((t) => t.name),
       typecheckPassed: true,
       buildPassed: true,
@@ -292,7 +388,7 @@ try {
     throw new Error('The restored tests or original source integrity check failed.');
   evidence.allKilled = evidence.mutations.length === mutations.length;
   console.log(
-    `All ${mutations.length} challenger and checker mutations were detected by executed tests; restored source passes ${evidence.restoredPassed} tests.`,
+    `All ${mutations.length} mutations of the game, the panel, the programs and the kit were detected by executed tests; restored source passes ${evidence.restoredPassed} tests.`,
   );
 } finally {
   mkdirSync(join(root, 'test-results'), { recursive: true });
