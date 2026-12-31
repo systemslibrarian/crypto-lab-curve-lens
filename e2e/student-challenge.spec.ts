@@ -63,8 +63,13 @@ function pythonRequests(page: Page): string[] {
   });
   return urls;
 }
+// The body can overflow while the root does not, so both are measured.
 const sidewaysScroll = (page: Page): Promise<number> =>
-  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  page.evaluate(
+    () =>
+      Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) -
+      document.documentElement.clientWidth,
+  );
 
 test.describe('student Challenge', () => {
   test.setTimeout(300_000);
@@ -260,8 +265,12 @@ test.describe('student Challenge', () => {
       });
       for (const option of room)
         expect(option.width, option.text).toBeLessThanOrEqual(option.inner);
+      // Open the panels first: a closed <details> has no width to measure.
+      for (const summary of await page.locator('#challenge details > summary').all())
+        if (await summary.isVisible()) await summary.click();
       for (const id of ['dlog-small', 'dlog-medium']) {
         await select(page, id);
+        await expect(page.locator('#student-worked-code')).toBeVisible();
         const lines = await page.locator('#student-worked-code').evaluate((code) => {
           const pre = code.parentElement!;
           const style = getComputedStyle(pre);
@@ -291,8 +300,6 @@ test.describe('student Challenge', () => {
       });
       expect(starter.value).toBe(STARTER);
       expect(starter.widest).toBeLessThanOrEqual(starter.inner);
-      for (const summary of await page.locator('#challenge details > summary').all())
-        if (await summary.isVisible()) await summary.click();
       await expect(page.locator('#student-worked-code')).toBeVisible();
       expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0);
     });

@@ -797,6 +797,34 @@ test('Panel 4: the seed provenance note derives brainpool’s seeds and contrast
 
 /* ------------------------------------------------------------------ Panel 4 */
 
+test('Panel 4: at 390px the policy table scrolls inside its region and the panel stays in the page', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('.');
+  const wrap = page.locator('.curve-status-scroll');
+  await wrap.scrollIntoViewIfNeeded();
+  const m = await wrap.evaluate((w) => {
+    const panel = document.querySelector('#exhibit-4') as HTMLElement;
+    return {
+      viewport: document.documentElement.clientWidth,
+      body: document.body.scrollWidth,
+      doc: document.documentElement.scrollWidth,
+      panel: panel.getBoundingClientRect().width,
+      section: (document.querySelector('#curve-policy-status') as HTMLElement).getBoundingClientRect().width,
+      wrapClient: w.clientWidth,
+      wrapScroll: w.scrollWidth,
+    };
+  });
+  // Root overflow alone misses this: the body and the panel's children must fit too.
+  expect(m.doc).toBeLessThanOrEqual(m.viewport);
+  expect(m.body).toBeLessThanOrEqual(m.viewport);
+  expect(m.section).toBeLessThanOrEqual(m.panel);
+  expect(m.wrapClient).toBeLessThanOrEqual(m.panel);
+  // The 38rem table is wider than a phone, so it scrolls inside its own region.
+  expect(m.wrapScroll).toBeGreaterThan(m.wrapClient);
+});
+
 test('Panel 4: every comparison card is complete and agrees with the glossary', async ({
   page,
 }) => {

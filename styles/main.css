@@ -167,6 +167,8 @@
 }
 .curve-status-scroll {
   overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
   margin: 1rem 0;
 }
 .curve-status-table {
@@ -592,6 +594,13 @@ dt {
   display: grid;
   gap: 1rem;
   background: linear-gradient(180deg, var(--panel), var(--panel-strong));
+}
+
+/* A grid item's automatic minimum is its min-content width, so a wide child (the
+   38rem policy table) would widen the whole panel. Let every panel child shrink to
+   the track; wide content scrolls inside its own wrapper instead. */
+.panel > * {
+  min-width: 0;
 }
 
 .panel-header {
