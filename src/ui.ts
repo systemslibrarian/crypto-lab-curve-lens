@@ -482,25 +482,34 @@ function comparisonCards(): string {
     .join('');
 }
 
+/** NIST transition status per displayed curve, from csrc.nist.gov/projects/crypto-transitions (30 December 2026). */
+function nistTransitionStatus(id: RealCurveId): string {
+  if (id === 'p256') return 'Deprecated now; disallowed after 2027 except legacy use';
+  if (id === 'curve25519')
+    return 'Ed25519: deprecated now; disallowed after 2027 except legacy use. X25519: not listed by name';
+  return 'Not listed by name; smaller than 384 bits';
+}
+
 function curvePolicyStatusMarkup(): string {
   return `
     <section id="curve-policy-status" aria-labelledby="curve-policy-heading">
-      <h3 id="curve-policy-heading">Separate curve status facts · 12 December 2026</h3>
+      <h3 id="curve-policy-heading">Separate curve status facts · 31 December 2026</h3>
       <p>Each column records an <strong>OFFICIAL ACTION</strong> within its own scope. An inventory flag or browser policy is not a published break. The EF explicitly warns about BN254 but does not publish an attack. <strong>NOT NAMED</strong> is not a security guarantee.</p>
       <div class="curve-status-scroll" role="region" aria-label="Curve policy comparison" tabindex="0">
         <table class="curve-status-table">
           <caption>Policy and advisory status for the production curves displayed in this lab</caption>
-          <thead><tr><th scope="col">Curve</th><th scope="col">NSA inventory</th><th scope="col">Chrome CA keys</th><th scope="col">EF warning</th></tr></thead>
+          <thead><tr><th scope="col">Curve</th><th scope="col">NSA inventory</th><th scope="col">NIST transition dates</th><th scope="col">Chrome CA keys</th><th scope="col">EF warning</th></tr></thead>
           <tbody>${availableCurves()
             .map(
               (curve) =>
-                `<tr data-status-curve="${curve.id}"><th scope="row">${curve.label}</th><td>Flagged — not P-384 or P-521</td><td>${curve.id === 'p256' ? 'P-256 CA distrust from 2027-03-15 in chains to a Chrome Root Store root' : 'n/a — not the P-256 CA-key rule'}</td><td>NOT NAMED — EF names BN254</td></tr>`,
+                `<tr data-status-curve="${curve.id}"><th scope="row">${curve.label}</th><td>Flagged — not P-384 or P-521</td><td>${nistTransitionStatus(curve.id)}</td><td>${curve.id === 'p256' ? 'P-256 CA distrust from 2027-03-15 in chains to a Chrome Root Store root' : 'n/a — not the P-256 CA-key rule'}</td><td>NOT NAMED — EF names BN254</td></tr>`,
             )
             .join('')}</tbody>
         </table>
       </div>
+      <p class="panel-note">On 30 December 2026, five U.S. agencies asked for a quick move from prime-field curves other than P-384 and P-521. All the curves in this table are in that group. NIST deprecated elliptic curves smaller than 384 bits the same day; its tables name P-256 and Ed25519, but not X25519, secp256k1 or Brainpool curves.</p>
       <p class="panel-note">NSA's P-384/P-521 exceptions concern its ECDH/ECDSA inventory wording; none of the displayed production curves is exempt. Chrome's rule checks all CA keys, including intermediates, but does not block a P-256 leaf key or a locally trusted private PKI. The real-number drawings and tiny finite-field teaching curves are not deployed systems and have no production policy status. P-384 remains a follow-up for this lab.</p>
-      <p class="panel-note">Sources: <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">NSA advisory §1</a> · <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">Chrome Root Program</a> · <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">EF warning</a>. The shared <a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status notice</a> records source-access details and the separate REPORTED and NOT NAMED categories.</p>
+      <p class="panel-note">Sources: <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">NSA advisory §1</a> · <a href="https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography">U.S. joint statement</a> · <a href="https://csrc.nist.gov/projects/crypto-transitions">NIST transitions</a> · <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">Chrome Root Program</a> · <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">EF warning</a>. The shared <a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status notice</a> records source-access details and the separate REPORTED and NOT NAMED categories.</p>
     </section>
   `;
 }
