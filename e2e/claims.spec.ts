@@ -811,7 +811,9 @@ test('Panel 4: at 390px the policy table scrolls inside its region and the panel
       body: document.body.scrollWidth,
       doc: document.documentElement.scrollWidth,
       panel: panel.getBoundingClientRect().width,
-      section: (document.querySelector('#curve-policy-status') as HTMLElement).getBoundingClientRect().width,
+      section: (
+        document.querySelector('#curve-policy-status') as HTMLElement
+      ).getBoundingClientRect().width,
       wrapClient: w.clientWidth,
       wrapScroll: w.scrollWidth,
     };
